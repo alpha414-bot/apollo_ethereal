@@ -1,0 +1,177 @@
+import classNames from "classnames";
+import React, { forwardRef, useEffect, useRef, useState } from "react";
+import { Control, Controller, RegisterOptions } from "react-hook-form";
+
+interface TextInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  name: string;
+  className?: string;
+  label?: string;
+  isFocused?: boolean;
+  control: Control;
+  rules?: RegisterOptions;
+  updateOnChange?: any;
+}
+
+const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
+  {
+    type = "text",
+    className = "",
+    label,
+    isFocused = false,
+    control,
+    name,
+    rules,
+    defaultValue,
+    updateOnChange = (data: any) => data,
+    disabled,
+    ...props
+  },
+  ref: any,
+) {
+  const [focus, setFocus] = useState<boolean>(false);
+  const [inputType, setInputType] = useState<any>(type);
+  const input = ref ? ref : useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (isFocused && input?.current) {
+      input?.current.focus();
+    }
+    if (defaultValue) {
+      setFocus(true);
+    }
+  }, []);
+
+  return (
+    <div className="relative w-full">
+      {/* Instead of using {...register}. Try to make use of Controller, that would give us upper hand over the onChange, and onBlur */}
+      <Controller
+        name={name}
+        control={control}
+        rules={rules}
+        defaultValue={defaultValue}
+        render={({
+          field: { value, onChange, onBlur },
+          fieldState: { error },
+        }) => {
+          const InputValue = value ? value.toString().trim() : value;
+          const handleFocus = () => {
+            setFocus(true);
+          };
+          const handleBlur = () => {
+            if (!InputValue) {
+              setFocus(false);
+              return onBlur();
+            }
+          };
+          return (
+            <>
+              <div className="relative">
+                <input
+                  ref={input}
+                  id={name}
+                  disabled={disabled}
+                  type={inputType}
+                  className={classNames(
+                    "focus:ring-main-500 mb-0.5 block w-full rounded-lg !border-none border-transparent px-4 pr-10 text-base text-white outline-none placeholder:text-gray-400 focus:!border-none focus:ring-1",
+                    {
+                      "pt-4 pb-1": !!InputValue && label,
+                      "py-2": !InputValue || !label,
+                      "focus:pt-3 focus:pb-1": !!label,
+                      "focus:py-2": !label,
+                      "cursor-not-allowed bg-main-900": !!disabled,
+                      "bg-main-900": !disabled,
+                    },
+                    className,
+                  )}
+                  onFocus={handleFocus}
+                  onBlur={handleBlur}
+                  onChange={updateOnChange(onChange)}
+                  defaultValue={defaultValue}
+                  {...props}
+                />
+                {type == "password" && (
+                  <button
+                    type="button"
+                    className="absolute top-0 right-0 bottom-0 rounded-lg bg-red-500/5 px-2"
+                    onClick={() => {
+                      if (inputType == "password") {
+                        setInputType("text");
+                      } else {
+                        setInputType("password");
+                      }
+                    }}
+                  >
+                    {(inputType == "password" && (
+                      <svg
+                        className="h-7 w-7 text-white"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"
+                        />
+                        <path
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                        />
+                      </svg>
+                    )) || (
+                      <svg
+                        className="h-7 w-7 dark:text-white"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M3.933 13.909A4.357 4.357 0 0 1 3 12c0-1 4-6 9-6m7.6 3.8A5.068 5.068 0 0 1 21 12c0 1-3 6-9 6-.314 0-.62-.014-.918-.04M5 19 19 5m-4 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                )}
+              </div>
+              {error && (
+                <span
+                  className="mt-0.5 mb-2.5 block text-sm font-medium tracking-wider text-red-500 underline decoration-dotted underline-offset-4"
+                  dangerouslySetInnerHTML={{
+                    __html: error.message || "Error encountered with the input",
+                  }}
+                ></span>
+              )}
+            </>
+          );
+        }}
+      />
+      {label && (
+        <label
+          htmlFor={name}
+          className={classNames(
+            "bg-main-500 border-main-500 shadow-main-500 absolute -top-4 left-1.5 mb-0 origin-left scale-75 transform rounded-md border py-0.5 pr-6 pl-4 text-lg font-bold text-white shadow transition-all duration-400",
+            {
+              "-top-4 opacity-100": focus,
+              "top-8 opacity-0": !focus,
+            },
+          )}
+        >
+          {label} {rules?.required ? "(*)" : ""}
+        </label>
+      )}
+    </div>
+  );
+});
+
+export default Input;

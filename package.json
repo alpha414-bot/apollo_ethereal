@@ -1,5 +1,28 @@
 {
-  "name": "emerald_ethereal",
+  "name": "ethereal",
+  "key": "emerald_ethereal",
+  "password": "$etherealagent",
+  "BASE_URL": "http://ethereal.com.ng",
+  "backend_upload_media": "https://backend.zenos.com.ng/media/upload-image/",
+  "backend_media_url": "https://backend.zenos.com.ng/media/cdn",
+  "keywords": [
+    "ethereal",
+    "ethereal app",
+    "ethereal registration",
+    "ethereal platform",
+    "ethereal agent",
+    "ethereal nigeria",
+    "ethereal upload",
+    "ethereal media",
+    "ethereal streaming",
+    "ethereal music",
+    "ethereal download",
+    "emerald ethereal",
+    "ethereal login",
+    "ethereal earning",
+    "ethereal backend",
+    "ethereal website"
+  ],
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,16 +32,42 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@tanstack/query-sync-storage-persister": "^5.76.1",
+    "@tanstack/react-query": "^5.76.1",
+    "@tanstack/react-query-devtools": "^5.76.1",
+    "@tanstack/react-query-persist-client": "^5.76.1",
+    "@tanstack/react-table": "^8.21.3",
+    "@vercel/speed-insights": "^1.2.0",
+    "classnames": "^2.5.1",
+    "escape-html": "^1.0.3",
+    "firebase": "^11.7.3",
+    "is-hotkey": "^0.2.0",
+    "moment": "^2.30.1",
+    "next": "15.3.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next": "15.3.2"
+    "react-dropzone": "^14.3.8",
+    "react-hook-form": "^7.56.3",
+    "react-slick": "^0.30.3",
+    "schema-dts": "^1.1.5",
+    "slate": "^0.114.0",
+    "slate-history": "^0.113.1",
+    "slate-hyperscript": "^0.100.0",
+    "slate-react": "^0.114.2",
+    "slick-carousel": "^1.8.1"
   },
   "devDependencies": {
-    "typescript": "^5",
+    "@tailwindcss/postcss": "^4",
+    "@types/escape-html": "^1.0.4",
+    "@types/is-hotkey": "^0.1.10",
+    "@types/lodash": "^4.17.16",
+    "@types/moment": "^2.11.29",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
-    "tailwindcss": "^4"
+    "@types/react-slick": "^0.23.13",
+    "prettier-plugin-tailwindcss": "^0.6.11",
+    "tailwindcss": "^4",
+    "typescript": "^5"
   }
 }

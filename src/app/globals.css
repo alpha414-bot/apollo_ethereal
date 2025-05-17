@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-background: #13292d;
+  --color-main-50: #efffe5;
+  --color-main-100: #daffc7;
+  --color-main-200: #b7ff95;
+  --color-main-300: #88fe58;
+  --color-main-400: #60f526;
+  --color-main-500: #3edc06;
+  --color-main-600: #30c400;
+  --color-main-700: #238506;
+  --color-main-800: #20690b;
+  --color-main-900: #1d580f;
+  --color-main-950: #093201;
+  --animate-tilt: tilt 1s linear infinite;
+  @keyframes tilt {
+    0%,
+    50%,
+    100% {
+      transform: rotate(0deg);
+    }
+    25% {
+      transform: rotate(1.5deg);
+    }
+    75% {
+      transform: rotate(-2deg);
+    }
   }
 }
 
 body {
+  @apply bg-background text-white;
+}
+
+.nav-link {
+  @apply hover:text-main-500 text-base font-medium text-white capitalize hover:underline hover:decoration-dotted hover:underline-offset-4 md:text-lg;
+}
+.btn {
+  --background: var(--color-main-800);
+  --border-color: linear-gradient(
+    to bottom right,
+    white,
+    var(--color-main-600)
+  );
+  --edge-size: 0.5em;
+  --border-width: 0.125em;
+  clip-path: polygon(
+    0% var(--edge-size),
+    var(--edge-size) 0%,
+    100% 0,
+    100% calc(100% - var(--edge-size)),
+    calc(100% - var(--edge-size)) 100%,
+    0 98%
+  );
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply shadow-main-100 hover:text-main-900 relative isolate inline-grid border-0 px-6 py-2 text-base font-medium text-white shadow hover:font-bold;
+}
+.btn::before,
+.btn::after {
+  content: "";
+  @apply absolute inset-0;
+}
+.btn::before {
+  background: var(--border-color);
+  z-index: -2;
+}
+.btn::after {
+  z-index: -1;
+  clip-path: polygon(
+    var(--border-width) calc(var(--edge-size) + var(--border-width) * 0.5),
+    calc(var(--edge-size) + var(--border-width) * 0.5) var(--border-width),
+    calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5)),
+    calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    calc(var(--border-width)) calc(100% - var(--border-width))
+  );
+  transition: clip-path 500ms;
+  background: var(--background);
+}
+.btn:where(:hover, :focus)::after {
+  clip-path: polygon(
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5)),
+    calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width)) var(--border-width),
+    calc(100% - var(--border-width))
+      calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5)),
+    calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width)),
+    calc(100% - calc(var(--edge-size) + var(--border-width) * 0.5))
+      calc(100% - var(--border-width))
+  );
+}
+.video {
+  @apply h-full min-h-[80vh] w-full object-cover object-center;
+}
+/* Glassmorphism */
+.glass {
+  @apply rounded-2xl border border-gray-200/25 bg-white/10 transition-all duration-200 ease-in-out md:rounded-3xl;
+  /* backdrop-filter: blur(132px); */
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 10px rgba(255, 241, 242, 0.25);
+}
+/* Scrollbar */
+::-webkit-scrollbar {
+  @apply h-1.5 w-1.5;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-main-400 overflow-hidden rounded-lg;
+}
+::-webkit-scrollbar-track {
+  @apply h-1 w-1 overflow-hidden rounded-lg bg-gray-200;
 }

@@ -5,13 +5,9 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm i @tanstack/query-sync-storage-persister @tanstack/react-query @tanstack/react-query-devtools @tanstack/react-query-persist-client @tanstack/react-table @vercel/speed-insights classnames escape-html firebase is-hotkey moment react-dropzone react-hook-form react-slick schema-dts slate slate-history slate-hyperscript slate-react slick-carousel
+&&
+npm i -D @types/react-slick @types/escape-html @types/is-hotkey @types/lodash @types/moment
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

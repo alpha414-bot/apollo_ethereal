@@ -27,7 +27,7 @@ export default function Href({
   className?: string;
 }) {
   const { data, isFetching } = {
-    data: { whatsapp_link: "https://wa.me" },
+    data: { whatsapp_link: "https://wa.me" } as any,
     isFetching: false,
   };
   // const { data, isFetching } = useAgentInfo();,,

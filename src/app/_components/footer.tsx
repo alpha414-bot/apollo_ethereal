@@ -1,11 +1,9 @@
 "use client";
 import app from "@/../package.json";
 import _ from "lodash";
-import { useAgentInfo } from "../_modules/client";
 import HrefOnlyLink from "./HrefOnly";
 
 export default function Footer() {
-  const { data } = useAgentInfo();
   return (
     <footer className="from-main-500 to-main-200 space-y-12 rounded-2xl bg-gradient-to-tl from-25% py-12 pb-32 text-center text-base text-black md:pb-7">
       <div className="space-y-2">

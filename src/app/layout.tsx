@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Client } from "./_modules/client";
 import "./globals.css";
+import Footer from "./_components/footer";
 
 const poppins = Poppins({
   preload: true,
@@ -60,7 +61,7 @@ export default function RootLayout({
       name: "Blog",
     },
     {
-      href: "/download",
+      href: "/downloads",
       name: "Download",
     },
   ];
@@ -78,11 +79,11 @@ export default function RootLayout({
           />
         </head>
         <body className={`${poppins.className} relative antialiased`}>
-          <nav className="relative z-50 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
+          <nav className="absolute top-0 right-0 left-0 z-50 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
             <ul className="hidden gap-x-4 md:flex">
               {links.map((item, i) => (
                 <li key={i}>
-                  <Link href={item?.href} className="nav-link">
+                  <Link href={item?.href} rel="follow" className="nav-link">
                     {item?.name}
                   </Link>
                 </li>
@@ -100,6 +101,7 @@ export default function RootLayout({
             </Link>
           </nav>
           {children}
+          <Footer />
           <nav className="fixed right-0 bottom-4 left-0 z-40 mx-2 mb-0.5 block overflow-hidden rounded-xl md:hidden">
             <ul className="glass relative z-40 grid grid-cols-4 items-center justify-center gap-4 !rounded-none !px-2 py-2 text-white">
               <NavLabel to="/" title="Home" iconClass="fa-house" />

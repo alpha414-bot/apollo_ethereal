@@ -7,6 +7,7 @@ import { ReactNode } from "react";
 import HrefOnlyLink from "./_components/HrefOnly";
 import Badge from "./_components/badge";
 import Glow from "./_components/glow";
+import { useAgentInfo } from "./_modules/client";
 
 const playpen = Playpen_Sans({
   preload: true,
@@ -22,7 +23,7 @@ const roboto = Roboto({
 export default function ClientHomePage() {
   return (
     <main className="">
-      <section className="absolute inset-0 w-full space-y-4">
+      <section className="relative inset-0 w-full space-y-4">
         {/* Video Overlaay */}
         <div className="relative">
           <div className="absolute inset-0">
@@ -253,6 +254,7 @@ interface HomeGameCardInterface {
   type?: "top" | "bottom" | "full";
 }
 const HomeGameCard = ({ title, img, type = "top" }: HomeGameCardInterface) => {
+  const { data } = useAgentInfo();
   return (
     <div
       className={classNames(
@@ -263,6 +265,14 @@ const HomeGameCard = ({ title, img, type = "top" }: HomeGameCardInterface) => {
           "md:!rounded-xl": type == "full",
         },
       )}
+      onClick={(e) => {
+        setTimeout(() => {
+          if (data?.whatsapp_link) {
+            gtag_report_conversion();
+            window.open(data.whatsapp_link, "_blank");
+          }
+        }, 1500);
+      }}
     >
       <img
         src={img}
@@ -302,15 +312,17 @@ const HomeCard = ({
         <div className={classNames(roboto.className, "section-title")}>
           {description}
         </div>
-        <Glow>
-          <Image
-            src={image}
-            alt="Ethereal Main Image"
-            className="w-full rounded-lg"
-            width={1024}
-            height={1280}
-          />
-        </Glow>
+        <HrefOnlyLink target="_blank">
+          <Glow>
+            <Image
+              src={image}
+              alt="Ethereal Main Image"
+              className="w-full rounded-lg"
+              width={1024}
+              height={1280}
+            />
+          </Glow>
+        </HrefOnlyLink>
       </div>
     </section>
   );

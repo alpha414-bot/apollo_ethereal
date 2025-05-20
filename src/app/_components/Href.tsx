@@ -8,7 +8,7 @@ import {
   useEffect,
   useState,
 } from "react";
-// import { useAgentInfo } from "../_modules/client";
+import { useAgentInfo } from "../_modules/client";
 
 export default function Href({
   children,
@@ -26,11 +26,7 @@ export default function Href({
     | "tiktok_link";
   className?: string;
 }) {
-  const { data, isFetching } = {
-    data: { whatsapp_link: "https://wa.me" } as any,
-    isFetching: false,
-  };
-  // const { data, isFetching } = useAgentInfo();,,
+  const { data, isFetching } = useAgentInfo();
   const [href, setHref] = useState("");
   useEffect(() => {
     if (!!data) {

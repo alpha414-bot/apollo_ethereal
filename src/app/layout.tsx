@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Poppins } from "next/font/google";
-import "./globals.css";
 import app from "@/../package.json";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import classNames from "classnames";
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import classNames from "classnames";
+import { Client } from "./_modules/client";
+import "./globals.css";
 
 const poppins = Poppins({
   preload: true,
@@ -62,54 +65,57 @@ export default function RootLayout({
     },
   ];
   return (
-    <html lang="en">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-      </head>
-      <body className={`${poppins.className} relative antialiased`}>
-        <nav className="relative z-50 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
-          <ul className="hidden gap-x-4 md:flex">
-            {links.map((item, i) => (
-              <li key={i}>
-                <Link href={item?.href} className="nav-link">
-                  {item?.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Image
-            src={"/img/logo/logo_t.png"}
-            alt="ethereal logo image"
-            width={422}
-            height={139}
-            className="block w-24 md:w-32"
+    <QueryClientProvider client={Client}>
+      <SpeedInsights />
+      <html lang="en">
+        <head>
+          <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+            crossOrigin="anonymous"
+            referrerPolicy="no-referrer"
           />
-          <Link href={"/register"} className="btn">
-            Get Started
-          </Link>
-        </nav>
-        {children}
-        <nav className="fixed right-0 bottom-4 left-0 z-40 mx-2 mb-0.5 block overflow-hidden rounded-xl md:hidden">
-          <ul className="glass relative z-40 grid grid-cols-4 items-center justify-center gap-4 !rounded-none !px-2 py-2 text-white">
-            <NavLabel to="/" title="Home" iconClass="fa-house" />
-            <NavLabel to="/about" title="About" iconClass="fa-circle-info" />
-            <NavLabel to="/blog" title="Blog" iconClass="fa-rss" />
-            <NavLabel
-              to="/downloads"
-              title="Download"
-              iconClass="fa-download"
+        </head>
+        <body className={`${poppins.className} relative antialiased`}>
+          <nav className="relative z-50 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
+            <ul className="hidden gap-x-4 md:flex">
+              {links.map((item, i) => (
+                <li key={i}>
+                  <Link href={item?.href} className="nav-link">
+                    {item?.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Image
+              src={"/img/logo/logo_t.png"}
+              alt="ethereal logo image"
+              width={422}
+              height={139}
+              className="block w-24 md:w-32"
             />
-          </ul>
-          <div className="to-main-500/65 absolute top-0 right-2 bottom-0 left-2 z-0 bg-gradient-to-r from-transparent from-20% md:from-transparent md:to-transparent"></div>
-        </nav>
-      </body>
-    </html>
+            <Link href={"/register"} className="btn">
+              Get Started
+            </Link>
+          </nav>
+          {children}
+          <nav className="fixed right-0 bottom-4 left-0 z-40 mx-2 mb-0.5 block overflow-hidden rounded-xl md:hidden">
+            <ul className="glass relative z-40 grid grid-cols-4 items-center justify-center gap-4 !rounded-none !px-2 py-2 text-white">
+              <NavLabel to="/" title="Home" iconClass="fa-house" />
+              <NavLabel to="/about" title="About" iconClass="fa-circle-info" />
+              <NavLabel to="/blog" title="Blog" iconClass="fa-rss" />
+              <NavLabel
+                to="/downloads"
+                title="Download"
+                iconClass="fa-download"
+              />
+            </ul>
+            <div className="to-main-500/65 absolute top-0 right-2 bottom-0 left-2 z-0 bg-gradient-to-r from-transparent from-20% md:from-transparent md:to-transparent"></div>
+          </nav>
+        </body>
+      </html>
+    </QueryClientProvider>
   );
 }
 const NavLabel = ({

@@ -13,7 +13,7 @@
   --color-main-800: #20690b;
   --color-main-900: #1d580f;
   --color-main-950: #093201;
-  --animate-tilt: tilt 1s linear infinite;
+  --animate-tilt: tilt 3s linear infinite;
   @keyframes tilt {
     0%,
     50%,
@@ -36,6 +36,21 @@ body {
 .nav-link {
   @apply hover:text-main-500 text-base font-medium text-white capitalize hover:underline hover:decoration-dotted hover:underline-offset-4 md:text-lg;
 }
+.section {
+  @apply border-main-500/45 space-y-4 rounded-2xl border px-6 py-6;
+}
+.title {
+  @apply text-2xl font-bold capitalize;
+}
+.section-grid {
+  @apply grid grid-cols-1 items-start gap-4 md:grid-cols-2;
+}
+.section-title {
+  @apply space-y-3 text-base;
+}
+.section-title ul {
+  @apply mt-2 space-y-2;
+}
 .btn {
   --background: var(--color-main-800);
   --border-color: linear-gradient(
@@ -54,7 +69,7 @@ body {
     0 98%
   );
   background: var(--background);
-  @apply shadow-main-100 hover:text-main-900 relative isolate inline-grid border-0 px-6 py-2 text-base font-medium text-white shadow hover:font-bold;
+  @apply cursor-pointer shadow-main-100 hover:text-main-900 relative isolate inline-grid border-0 px-6 py-2 text-base font-medium text-white shadow hover:font-bold;
 }
 .btn::before,
 .btn::after {
@@ -95,7 +110,7 @@ body {
   );
 }
 .video {
-  @apply h-full min-h-[80vh] w-full object-cover object-center;
+  @apply h-full w-full object-cover object-center;
 }
 /* Glassmorphism */
 .glass {

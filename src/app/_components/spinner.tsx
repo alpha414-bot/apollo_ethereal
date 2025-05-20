@@ -40,7 +40,7 @@ const Spinner: React.FC<SpinnerProps> = ({
         {!noLogo && (
           <div className="absolute inset-0 flex items-center justify-center">
             <Image
-              src="/img/logo.png"
+              src="/img/logo/logo_h_t.png"
               alt="nuviastream main logo"
               className="w-8"
               width={60}

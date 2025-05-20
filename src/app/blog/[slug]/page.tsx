@@ -8,11 +8,7 @@ import Script from "next/script";
 import { BlogPosting, WithContext } from "schema-dts";
 import ClientBlogPreviewPage from "./_client_page";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export async function generateMetadata({ params }: { params?: Promise<any> }) {
   const blog = await fetchBlogInfo((data: any) => data, (await params).slug);
   if (!blog) {
     return { title: "" } as Metadata;

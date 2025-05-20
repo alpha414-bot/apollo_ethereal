@@ -84,7 +84,7 @@ export default function ClientHomePage() {
               }}
             />
           </div>
-          <div className="relative flex flex-col items-center justify-center bg-gray-950/45 pt-36 pb-12 md:items-start md:pt-48">
+          <div className="min-h-screen max-h-auto relative flex flex-col items-center justify-center bg-gray-950/45 pt-36 pb-12 md:items-start md:pt-48">
             <div className="w-full max-w-2xl space-y-5 px-4 text-center md:space-y-8 md:px-12 md:text-left">
               <div
                 className={classNames(

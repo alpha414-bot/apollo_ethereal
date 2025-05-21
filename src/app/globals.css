@@ -2,6 +2,7 @@
 
 @theme {
   --color-background: #13292d;
+  --color-glass: rgba(255, 255, 255, 0.12);
   --color-main-50: #efffe5;
   --color-main-100: #daffc7;
   --color-main-200: #b7ff95;
@@ -45,7 +46,7 @@ input {
   @apply focus:ring-main-500 focus:border-main-500 w-full rounded-lg border border-gray-300 px-2.5 py-1.5 text-base;
 }
 .section {
-  @apply border-main-500/45 space-y-4 rounded-2xl border px-6 py-6;
+  @apply border-main-500/45 space-y-4 rounded-2xl border px-4 py-6 md:px-6;
 }
 .title {
   @apply text-2xl font-bold capitalize;
@@ -156,13 +157,30 @@ input {
   @apply !static;
 }
 .custom-slick-dot {
-  @apply !mt-0 flex w-auto !items-center justify-end gap-x-3 !px-4 !py-2;
+  @apply !mt-0 flex w-auto !items-center justify-end gap-x-3 !p-0 !px-4;
 }
 .custom-slick-dot li {
-  @apply bg-main-600/55 !m-0 !inline-block !h-3 !w-4 rounded-full !p-0 !transition-all !delay-100 !duration-300 !ease-in-out;
+  @apply bg-main-700/75 !m-0 !inline-block !h-3 !w-4 rounded-full !p-0 !transition-all !delay-100 !duration-300 !ease-in-out;
 }
 .custom-slick-dot li.slick-active {
-  @apply bg-main-700 !m-0 !inline-block !h-3 !w-16 rounded-full !p-0;
+  @apply bg-main-500 !m-0 !inline-block !h-3 !w-16 rounded-full !p-0;
+}
+/* Marque */
+.marquee {
+  @apply w-full overflow-hidden rounded-lg whitespace-nowrap;
+}
+.marquee p {
+  @apply inline-block pl-[100%];
+  /* animation: marquee 20s linear infinite; */
+  animation: marquee 12s linear infinite;
+}
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 /* Glassmorphism */
 .glass {
@@ -173,6 +191,42 @@ input {
   backface-visibility: hidden;
   box-shadow: 0 4px 10px rgba(255, 241, 242, 0.25);
 }
+.glass-container {
+  @apply relative p-0.5 md:p-2;
+  perspective: 800px;
+}
+.glass-card {
+  @apply top-0 h-full w-full;
+}
+.glass-front,
+.glass-back {
+  @apply bg-glass border-glass flex h-full w-full items-center rounded-2xl border-2 transition-all duration-200 ease-in-out md:rounded-3xl;
+  backdrop-filter: blur(8px);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+.glass-front {
+  @apply flex flex-col justify-start gap-6 py-8;
+}
+@media (min-width: 768px) {
+  .glass-card:hover .glass-back {
+    @apply transform-gpu transition-all duration-700 ease-in-out;
+    transform: rotateY(0deg);
+  }
+}
+.glass-card:hover .glass-front {
+  @apply transform-gpu transition-all duration-700 ease-in-out;
+  transform: rotateY(-180deg);
+}
+.glass-back {
+  @apply top-0 transform-gpu justify-around;
+  transform: rotateY(180deg);
+}
+.rotate-y-0 {
+  transform: rotateY(0deg) !important;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   @apply h-1.5 w-1.5;

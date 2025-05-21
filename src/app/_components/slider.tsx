@@ -23,8 +23,6 @@ export default function Slick(config: Settings) {
               settings: {
                 slidesToShow: 3,
                 slidesToScroll: 3,
-                infinite: true,
-                dots: true,
               },
             },
             {

@@ -10,6 +10,7 @@ import { Client } from "./_modules/client";
 import "./globals.css";
 import Footer from "./_components/footer";
 
+
 const poppins = Poppins({
   preload: true,
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],

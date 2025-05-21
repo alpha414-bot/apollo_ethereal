@@ -10,7 +10,6 @@ import { Client } from "./_modules/client";
 import "./globals.css";
 import Footer from "./_components/footer";
 
-
 const poppins = Poppins({
   preload: true,
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -77,6 +76,28 @@ export default function RootLayout({
             integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
             crossOrigin="anonymous"
             referrerPolicy="no-referrer"
+          />
+          <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=AW-17019789646"
+          ></script>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-17019789646');
+             `,
+            }}
+          />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+              <!-- Event snippet for Ethereal Get Coupon conversion page In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+              function gtag_report_conversion(url) { var callback = function () { if (typeof(url) != 'undefined') { window.location = url; } }; gtag('event', 'conversion', { 'send_to': 'AW-17019789646/F2YrCInSkMsaEM7C1bM_', 'value': 1.0, 'currency': 'USD', 'event_callback': callback });return false; }
+            `,
+            }}
           />
         </head>
         <body className={`${poppins.className} relative antialiased`}>

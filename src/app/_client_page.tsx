@@ -410,6 +410,31 @@ export default function ClientHomePage() {
                 <span>Download app</span>
               </Link>
             </section>
+            <section className="glass py-12 space-y-8">
+              <h2 className="text-main-500 text-center text-2xl font-black underline decoration-dotted underline-offset-4 md:text-3xl">
+                Download Mobile App
+              </h2>
+              <div className="flex flex-col items-center justify-center gap-x-2 gap-y-5 md:flex-row md:gap-10">
+                <HrefOnlyLink target="_blank">
+                  <Image
+                    src="/img/google_play.png"
+                    alt="Download delux on play store"
+                    className="w-full rounded-lg border border-white md:w-56"
+                    width={400}
+                    height={400}
+                  />
+                </HrefOnlyLink>
+                <HrefOnlyLink target="_blank">
+                  <Image
+                    src="/img/apple_store.png"
+                    alt="Download delux app on apple store"
+                    className="w-full rounded-lg border border-white md:w-56"
+                    width={400}
+                    height={400}
+                  />
+                </HrefOnlyLink>
+              </div>
+            </section>
             <div className="hidden">
               <HomeCard
                 title="Ethereal Skill Pool / Knowledge Vault"

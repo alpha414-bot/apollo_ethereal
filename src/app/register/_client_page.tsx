@@ -1,5 +1,6 @@
 "use client";
 
+import classNames from "classnames";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import { useAgentInfo } from "../_modules/client";
 
 export default function ClientRegisterPage() {
   const [formState, setFormState] = useState<number>(0);
+  const [packageType, setPackageType] = useState<number | null>(null);
   const { control } = useForm();
   const { data } = useAgentInfo();
   return (
@@ -76,7 +78,7 @@ export default function ClientRegisterPage() {
           </div>
         )}
         {formState == 1 && (
-          <div className="space-y-8 py-5">
+          <div className="space-y-4 py-5">
             <Input
               control={control}
               id="password"
@@ -97,6 +99,54 @@ export default function ClientRegisterPage() {
                 Get code here
               </HrefOnlyLink>
             </p>
+            <div className="space-y-3">
+              <label htmlFor="select_package" className="block font-medium">
+                Select Package
+              </label>
+              <div className="mt-3 grid grid-cols-2 gap-4 md:gap-12">
+                {[
+                  {
+                    img: "/img/ethereal_standard.jpg",
+                    title: "Standard",
+                    price: 9000,
+                  },
+                  {
+                    img: "/img/ethereal_extra.jpg",
+                    title: "Extra",
+                    price: 14000,
+                  },
+                ].map((item, i) => (
+                  <div
+                    className={classNames(
+                      "relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
+                      {
+                        "border-main-500 border-2": packageType == i,
+                      },
+                    )}
+                    key={i}
+                    onClick={() => setPackageType(i)}
+                  >
+                    <img
+                      src={item.img}
+                      className="max-h-52 object-contain md:max-h-64"
+                    />
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center">
+                      <p className="text-lg font-semibold underline decoration-dotted underline-offset-2">
+                        {item.title}
+                      </p>
+                      <div className="space-y-1">
+                        <p className="text-lg font-bold tracking-wide">
+                          ₦{item.price}
+                        </p>
+                        <p className="text-xs font-medium tracking-widest line-through">
+                          ₦{item.price + 5000}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
             <div className="flex items-center gap-x-2">
               <input
                 name="terms-and-condition"

@@ -397,19 +397,35 @@ export default function ClientHomePage() {
                 ))}
               </Slick>
             </div>
-            <HomeCard
-              title="Ethereal Skill Pool / Knowledge Vault"
-              blur={false}
-              description={
-                <>
-                  Tap into unlimited ideas and creativity on Etherea. ✨ Upload
-                  your ideas, skits, and branded courses. 🌍 Access content from
-                  top creators and innovators. 📈 Monetize your knowledge and
-                  creativity. 🎓 Your knowledge can earn you a thousand more!
-                </>
-              }
-              image="/img/logo/logo_t.png"
-            />
+            <section className="flex flex-col items-center justify-center gap-x-4 gap-y-4 md:flex-row">
+              <Link href="/register" className="btn w-full md:w-auto">
+                <i className="fa-solid fa-user-plus"></i>
+                <span>Register</span>
+              </Link>
+              <Link
+                href="/downloads"
+                className="btn w-full !bg-gray-200 md:w-auto"
+              >
+                <i className="fa-solid fa-download"></i>
+                <span>Download app</span>
+              </Link>
+            </section>
+            <div className="hidden">
+              <HomeCard
+                title="Ethereal Skill Pool / Knowledge Vault"
+                blur={false}
+                description={
+                  <>
+                    Tap into unlimited ideas and creativity on Etherea. ✨
+                    Upload your ideas, skits, and branded courses. 🌍 Access
+                    content from top creators and innovators. 📈 Monetize your
+                    knowledge and creativity. 🎓 Your knowledge can earn you a
+                    thousand more!
+                  </>
+                }
+                image="/img/logo/logo_t.png"
+              />
+            </div>
           </section>
         </main>
       </section>

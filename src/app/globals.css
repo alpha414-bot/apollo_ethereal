@@ -78,7 +78,7 @@ input {
     0 98%
   );
   background: var(--background);
-  @apply shadow-main-100 hover:text-main-900 relative isolate inline-grid cursor-pointer border-0 px-6 py-2 text-base font-medium text-white shadow hover:font-bold;
+  @apply shadow-main-100 hover:text-main-900 relative isolate inline-flex cursor-pointer items-center gap-1 border-0 px-6 py-2 text-base font-medium text-white shadow hover:font-bold;
 }
 .btn::before,
 .btn::after {

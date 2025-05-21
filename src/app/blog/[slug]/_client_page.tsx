@@ -2,11 +2,12 @@
 import app from "@/../package.json";
 import Spinner from "@/app/_components/spinner";
 import { useBlogInfo } from "@/app/_modules/client";
-import { fm, stripHtml } from "@/app/_modules/utils";
+import { fm } from "@/app/_modules/utils";
 import classNames from "classnames";
 import _ from "lodash";
 import moment from "moment";
-import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { BlogKeyword } from "../_client_page";
 
 export default function ClientBlogPreviewPage({ slug }: { slug: string }) {
@@ -36,15 +37,15 @@ export default function ClientBlogPreviewPage({ slug }: { slug: string }) {
         )) || (
           <>
             <main
-              className={classNames("space-y-8 main", {
+              className={classNames("main space-y-8", {
                 hidden: isFetching || !isFetched,
               })}
             >
               {image && (
-                <img
+                <Image
                   src={`${app.backend_media_url}/${image}`}
                   className="!hidden"
-                  alt={data?.keywords}
+                  alt={`${data?.keywords}`}
                   width={2000}
                   height={1600}
                 />
@@ -61,7 +62,7 @@ export default function ClientBlogPreviewPage({ slug }: { slug: string }) {
                   backgroundImage: `url(${image ? `${app.backend_media_url}/${image}` : "/img/logo/logo_h_t.png"})`,
                 }}
               >
-                <div className="absolute inset-0 z-20 flex flex-col justify-end gap-y-2 bg-main-950/75 px-4 py-6 md:px-12">
+                <div className="bg-main-950/75 absolute inset-0 z-20 flex flex-col justify-end gap-y-2 px-4 py-6 md:px-12">
                   <h1 className="text-3xl font-black md:text-5xl md:leading-[3.5rem]">
                     <strong>{data?.title}</strong>
                   </h1>

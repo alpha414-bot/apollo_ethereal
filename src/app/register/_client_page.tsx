@@ -22,14 +22,14 @@ export default function ClientRegisterPage() {
           e.preventDefault();
           gtag_report_conversion(data?.whatsapp_link);
         }}
-        className="mx-auto flex w-full flex-col items-stretch justify-center py-0 md:w-2/4 md:py-12"
+        className="mx-auto flex w-full flex-col items-stretch justify-center md:w-2/4"
       >
         <div className="space-y-5">
           <Link href={"/"}>
             <Image
               src="/img/logo/logo_t.png"
               alt=""
-              className="mx-auto w-32"
+              className="hidden mx-auto w-32"
               width={512}
               height={512}
             />
@@ -118,7 +118,7 @@ export default function ClientRegisterPage() {
                 ].map((item, i) => (
                   <div
                     className={classNames(
-                      "relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
+                      "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
                       {
                         "border-main-500 border-2": packageType == i,
                       },
@@ -126,11 +126,14 @@ export default function ClientRegisterPage() {
                     key={i}
                     onClick={() => setPackageType(i)}
                   >
-                    <img
+                    <Image
+                      alt={`Ethereal ${item.title} subscription plan`}
                       src={item.img}
                       className="max-h-52 object-contain md:max-h-64"
+                      width={2048}
+                      height={2560}
                     />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center transition-all duration-500 ease-out group-hover:opacity-0">
                       <p className="text-lg font-semibold underline decoration-dotted underline-offset-2">
                         {item.title}
                       </p>

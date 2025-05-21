@@ -244,21 +244,25 @@ export default function ClientHomePage() {
                 </Link>
                 <div className="flex items-center gap-x-4 gap-y-3">
                   <HrefOnlyLink target="_blank">
-                    <img
+                    <Image
                       src="/img/google_play.png"
                       alt="Download ethereal app on google play store"
                       className="w-32 rounded-lg border border-white"
                       loading="lazy"
                       decoding="async"
+                      width={413}
+                      height={122}
                     />
                   </HrefOnlyLink>
                   <HrefOnlyLink target="_blank">
-                    <img
+                    <Image
                       src="/img/apple_store.png"
                       alt="Download ethereal app on apple store"
                       className="w-32 rounded-lg border border-white"
                       loading="lazy"
                       decoding="async"
+                      width={413}
+                      height={122}
                     />
                   </HrefOnlyLink>
                 </div>
@@ -337,28 +341,25 @@ export default function ClientHomePage() {
                       <div className="grid grid-rows-2 gap-0">
                         <HomeGameCard
                           title="Subway Surfers"
-                          img="https://i.pinimg.com/736x/98/00/28/9800281c8b277f60cda1d360d1f55e7e.jpg"
+                          img="/img/game/subway_surfers.jpg"
                         />
                         <HomeGameCard
                           title="Chess"
                           type="bottom"
-                          img="https://i.pinimg.com/736x/58/e2/35/58e235d40d694f57a432595baa7f6bfe.jpg"
+                          img="/img/game/chess.jpg"
                         />
                       </div>
                       <HomeGameCard
                         title="Temple Run"
                         type="full"
-                        img="https://i.pinimg.com/736x/37/0e/c5/370ec571b560e9a418338c9c02972c37.jpg"
+                        img="/img/game/temple_run.jpg"
                       />
                       <div className="col-span-2 grid grid-cols-2 gap-0 sm:col-span-1 sm:grid-cols-1 sm:grid-rows-2">
-                        <HomeGameCard
-                          title="Ludo"
-                          img="https://i.pinimg.com/736x/5a/8f/70/5a8f70917c84776c11847d17387915b9.jpg"
-                        />
+                        <HomeGameCard title="Ludo" img="/img/game/ludo.jpg" />
                         <HomeGameCard
                           title="Candy Crush"
                           type="bottom"
-                          img="https://i.pinimg.com/736x/c5/57/18/c55718427eb9588a07fb4a809cb916c6.jpg"
+                          img="/img/game/candy_crush.jpg"
                         />
                       </div>
                     </div>
@@ -410,7 +411,7 @@ export default function ClientHomePage() {
                 <span>Download app</span>
               </Link>
             </section>
-            <section className="glass py-12 space-y-8">
+            <section className="glass space-y-8 py-12">
               <h2 className="text-main-500 text-center text-2xl font-black underline decoration-dotted underline-offset-4 md:text-3xl">
                 Download Mobile App
               </h2>
@@ -483,7 +484,8 @@ const HomeGameCard = ({ title, img, type = "top" }: HomeGameCardInterface) => {
         }, 1500);
       }}
     >
-      <img
+      <Image
+        alt={`${title} Image - Ethereal`}
         src={img}
         className={classNames(
           "h-full w-full rounded-t-xl object-cover shadow-md shadow-gray-800",
@@ -492,6 +494,8 @@ const HomeGameCard = ({ title, img, type = "top" }: HomeGameCardInterface) => {
             "!rounded-none": type == "bottom",
           },
         )}
+        width={1024}
+        height={1080}
       />
       <div className="bg-main-950/75 absolute inset-0 flex flex-col items-center justify-center gap-1.5 opacity-0 transition duration-700 ease-in-out group-hover:opacity-100">
         <i className="fa-solid fa-gamepad fa-2x tex`t-gray-300"></i>

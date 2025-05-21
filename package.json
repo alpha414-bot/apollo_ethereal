@@ -1,8 +1,8 @@
 {
   "name": "ethereal",
-  "key": "emerald_ethereal",
+  "key": "apollo_ethereal",
   "password": "$etherealagent",
-  "BASE_URL": "http://ethereal.com.ng",
+  "BASE_URL": "https://etherealregistration.com.ng",
   "backend_upload_media": "https://backend.zenos.com.ng/media/upload-image/",
   "backend_media_url": "https://backend.zenos.com.ng/media/cdn",
   "keywords": [

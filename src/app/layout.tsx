@@ -6,11 +6,9 @@ import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import Footer from "./_components/footer";
 import { Client } from "./_modules/client";
 import "./globals.css";
-import Footer from "./_components/footer";
-import { Suspense } from "react";
-import Loading from "./loading";
 
 const poppins = Poppins({
   preload: true,

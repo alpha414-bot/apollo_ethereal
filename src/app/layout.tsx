@@ -9,6 +9,8 @@ import Link from "next/link";
 import { Client } from "./_modules/client";
 import "./globals.css";
 import Footer from "./_components/footer";
+import { Suspense } from "react";
+import Loading from "./loading";
 
 const poppins = Poppins({
   preload: true,
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
-    google: "bu3Da4aWykmy9YD9SRAwWP8hLDKil45Nqgqk9MyulyI",
+    google: "iKQI-VrS-0nVY6WdsGAt9QkpQuSiqFnQ95hB4v0Wueg",
   },
   robots: {
     index: true,
@@ -101,7 +103,7 @@ export default function RootLayout({
           />
         </head>
         <body className={`${poppins.className} relative antialiased`}>
-          <nav className="absolute top-0 right-0 left-0 z-50 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
+          <nav className="absolute top-0 right-0 left-0 z-40 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
             <ul className="hidden gap-x-4 md:flex">
               {links.map((item, i) => (
                 <li key={i}>

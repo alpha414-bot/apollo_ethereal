@@ -1,9 +1,8 @@
 import dynamic from "next/dynamic";
 import Spinner from "./spinner";
 
-
 const HrefOnlyLink = dynamic(() => import("./Href"), {
-  ssr: false,
+  ssr: true,
   loading: () => (
     <>
       <Spinner noLogo />

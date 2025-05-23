@@ -1,5 +1,6 @@
 import app from "@/../package.json";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
 import type { Metadata } from "next";
@@ -7,6 +8,7 @@ import { Poppins } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "./_components/footer";
+import HrefOnlyLink from "./_components/HrefOnly";
 import { Client } from "./_modules/client";
 import "./globals.css";
 
@@ -17,7 +19,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  // metadataBase: new URL(app.BASE_URL),
+  metadataBase: new URL(app.BASE_URL),
   title: "Ethereal - Earn, Learn, and Own",
   description:
     "Ethereal is an all-in-one digital platform where you can earn money, build skills, and own shares in the company by participating. Enjoy play-to-earn gaming, creative content, skill-building courses, and a unique ownership model with fractional company shares.",
@@ -52,10 +54,10 @@ export default function RootLayout({
       href: "/",
       name: "home",
     },
-    // {
-    //   href: "/about",
-    //   name: "About",
-    // },
+    {
+      href: "/about",
+      name: "About",
+    },
     {
       href: "/blog",
       name: "Blog",
@@ -102,24 +104,26 @@ export default function RootLayout({
         </head>
         <body className={`${poppins.className} relative antialiased`}>
           <nav className="absolute top-0 right-0 left-0 z-40 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
-            <ul className="hidden gap-x-4 md:flex">
-              {links.map((item, i) => (
-                <li key={i}>
-                  <Link href={item?.href} rel="follow" className="nav-link">
-                    {item?.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Image
-              src={"/img/logo/logo_t.png"}
-              alt="ethereal logo image"
-              width={422}
-              height={139}
-              className="block w-24 md:w-32"
-            />
+            <div className="flex items-center gap-12">
+              <Image
+                src={"/img/logo/logo_t.png"}
+                alt="ethereal logo image"
+                width={422}
+                height={139}
+                className="block w-24 md:w-32"
+              />
+              <ul className="hidden gap-x-4 md:flex">
+                {links.map((item, i) => (
+                  <li key={i}>
+                    <Link href={item?.href} rel="follow" className="nav-link">
+                      {item?.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <Link href={"/register"} className="btn">
-              Get Started
+              Register
             </Link>
           </nav>
           {children}
@@ -137,8 +141,22 @@ export default function RootLayout({
             </ul>
             <div className="to-main-500/65 absolute top-0 right-2 bottom-0 left-2 z-0 bg-gradient-to-r from-transparent from-20% md:from-transparent md:to-transparent"></div>
           </nav>
+
+          <HrefOnlyLink
+            target="_blank"
+            className="bg-main-700 fixed right-5 bottom-3 z-50 p-0.5 shadow-md shadow-white"
+          >
+            <Image
+              src="/img/ethereal_welcome.png"
+              alt="Welcome to Ethereal"
+              width={512}
+              className="h-24 w-24"
+              height={512}
+            />
+          </HrefOnlyLink>
         </body>
       </html>
+      <ReactQueryDevtools />
     </QueryClientProvider>
   );
 }

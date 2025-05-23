@@ -1,9 +1,12 @@
 "use client";
+import { fakerYO_NG as faker } from "@faker-js/faker";
+import { useQuery } from "@tanstack/react-query";
 import classNames from "classnames";
-import { Playpen_Sans, Roboto } from "next/font/google";
+import _ from "lodash";
+import { Cousine, Kablammo, Oxanium, Roboto } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import HrefOnlyLink from "./_components/HrefOnly";
 import Badge from "./_components/badge";
 import GlassCard from "./_components/glasscard";
@@ -11,9 +14,20 @@ import Glow from "./_components/glow";
 import Slick from "./_components/slider";
 import { useAgentInfo } from "./_modules/client";
 
-const playpen = Playpen_Sans({
+const oxanium = Oxanium({
   preload: true,
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  weight: ["200", "300", "400", "500", "600", "700", "800"],
+  subsets: ["latin"],
+});
+const cousine = Cousine({
+  preload: true,
+  weight: ["400", "700"],
+  subsets: ["latin"],
+});
+const playpen = Kablammo({
+  preload: true,
+  weight: ["400"],
+  // weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
 });
 const roboto = Roboto({
@@ -155,92 +169,32 @@ export default function ClientHomePage() {
               autoPlay
               muted
               playsInline
-              loop={false}
+              loop={true}
               onContextMenu={() => {}}
-              onEnded={(e) => {
-                const video1 = document.getElementById(
-                  "overlay-video-1",
-                ) as HTMLVideoElement | null;
-                const video2 = document.getElementById(
-                  "overlay-video-2",
-                ) as HTMLVideoElement | null;
-                if (video2) video2.play();
-                if (video1) {
-                  video1.style.display = "none";
-                }
-              }}
-            />
-            <video
-              id="overlay-video-2"
-              className="video"
-              src="/video/overlay_b.mp4"
-              autoPlay={false}
-              muted
-              playsInline
-              onContextMenu={() => {}}
-              loop
-              style={{ display: "none" }}
-              onPlay={(e) => (e.currentTarget.style.display = "block")}
-              onEnded={(e) => {
-                e.currentTarget.currentTime = 0;
-                e.currentTarget.play();
-              }}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-              (function() {
-                var v1 = document.querySelector('video[src="/video/overlay_a.mp4"]');
-                var v2 = document.getElementById('overlay-video-2');
-                if (v2) {
-                  v2.style.display = "none";
-                  v2.onplay = function() { v2.style.display = "block"; };
-                  v2.onended = function() { v2.currentTime = 0; v2.play(); };
-                }
-                if (v1 && v2) {
-                  v1.onended = function() { v2.play(); };
-                }
-              })();
-            `,
-              }}
             />
           </div>
-          <div className="max-h-auto relative flex min-h-screen flex-col items-center justify-center bg-gray-950/45 pt-36 pb-12 md:items-start md:pt-48">
+          <div className="max-h-auto relative flex min-h-screen flex-col items-center justify-center bg-gray-950/80 pt-36 pb-12 md:items-start md:pt-48">
             <div className="w-full max-w-2xl space-y-5 px-4 text-center md:space-y-8 md:px-12 md:text-left">
               <div
                 className={classNames(
                   playpen.className,
-                  "space-y-2 text-3xl font-black md:space-y-3 md:text-5xl",
+                  "from-main-300 via-main-200 to-main-800 space-y-2 bg-gradient-to-tr bg-clip-text text-3xl font-black text-transparent md:space-y-3 md:text-6xl",
                 )}
               >
-                <h1 className="">PRESENT IS PAST.</h1>
-                <h1 className="">THE FUTURE IS NOW!</h1>
+                <h1 className="uppercase">The future isn't coming.</h1>
+                <h1 className="uppercase">It's already here</h1>
               </div>
               <p>
                 <strong className="text-base font-normal">
-                  Ethereal is an all-in-one digital platform that allows users
-                  to earn money, gain skills, and own shares in the company
-                  simply by participating. It combines play-to-earn gaming,
-                  skill-building through creative content and courses, and a
-                  unique ownership model where users can earn fractional company
-                  shares.
+                  Ethereal gives you the tools, access, and opportunity to
+                  thrive in the new digital age: Unlock smarter ways to earn,
+                  Join future-forward creators, Grow with every click, share,
+                  and idea. Don't just watch the future—live it.
                 </strong>
               </p>
-              <div className="flex w-full items-center justify-between">
-                {[
-                  { title: "Name", value: "Ethereal" },
-                  { title: "Country", value: "Nigeria" },
-                  { title: "Currency", value: "USD" },
-                ].map((item, i) => (
-                  <div className="" key={i}>
-                    <p className="text-sm text-white/75">{item.title}</p>
-                    <p className="text-lg font-bold">{item.value}</p>
-                  </div>
-                ))}
-              </div>
               <div className="flex flex-col items-center gap-x-4 gap-y-5 md:flex-row md:items-stretch">
                 <Link href={"/register"} className="btn !px-8 md:!text-lg">
-                  Join Us
+                  Register
                 </Link>
                 <div className="flex items-center gap-x-4 gap-y-3">
                   <HrefOnlyLink target="_blank">
@@ -270,32 +224,37 @@ export default function ClientHomePage() {
             </div>
           </div>
         </div>
+
         <main className="main space-y-16">
+          <Marquee />
           <section className="space-y-6">
-            <Badge title="Ethereal: The Future is here!" />
-            <section className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-2">
-              <HomeCard
-                title="Be part of the process"
-                description={
-                  <div>
-                    <p>Receive Bits & Shares of Ethereal</p>
-                    <p>
-                      As a user, you're more than just a member—you're a
-                      shareholder.
-                    </p>
-                    <ul>
-                      <li>
-                        📊 We grant you fractional parts, dividends, and stocks
-                        in Ethereal.
-                      </li>
-                      <li>💹 As we grow, your shares grow in value.</li>
-                      <li>💸 Sell your shares anytime, at your convenience.</li>
-                      <li>👉 Become a part of something bigger—Join us now!</li>
-                    </ul>
-                  </div>
-                }
-                image="/img/ethereal_c.jpg"
-              />
+            <Badge title="Get Started on Ethereal" />
+            <section className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-1">
+              <div className="grid grid-cols-1 items-start gap-x-8 gap-y-5 md:grid-cols-2">
+                <HomeCard
+                  title="Game Smarter. Win Bigger."
+                  description={
+                    <div>
+                      <p>Cash out while doing what you love—gaming.</p>
+                      <p>
+                        With Ethereal's Play & Earn system, your favorite games
+                        now reward your time with real cash.
+                      </p>
+                      <ul>
+                        <li>🎯 No levels. No limits. Just results.</li>
+                        <li>💵 Daily earnings up to $20</li>
+                        <li>📱 Mobile and browser-friendly games</li>
+                        <li>🔒 Safe, secure, and fun</li>
+                        <li>🎮 Turn your skill into income.</li>
+                        <li>🚀 Join the Winners Circle</li>
+                      </ul>
+                    </div>
+                  }
+                  image="/img/ethereal_game.jpg"
+                  className="!bg-blue-950"
+                />
+                <HomeLeaderboard />
+              </div>
               <HomeCard
                 title="Monetize Snapchat With Us"
                 description={
@@ -313,6 +272,7 @@ export default function ClientHomePage() {
                   </div>
                 }
                 image="/img/ethereal_f.jpg"
+                className="!bg-purple-950/15"
               />
             </section>
           </section>
@@ -514,25 +474,29 @@ const HomeCard = ({
   description,
   image,
   blur = true,
+  className,
 }: {
   title: string;
   description: ReactNode;
   image: string;
   blur?: boolean;
+  className?: string;
 }) => {
   return (
-    <section className="glass section">
-      <h2 className="title">{title}</h2>
+    <section className={classNames("glass section", className)}>
+      <h2 className={classNames(oxanium.className, "title text-center")}>
+        {title}
+      </h2>
       <div className="section-grid">
-        <div className={classNames(roboto.className, "section-title")}>
+        <div className={classNames("section-title font-medium")}>
           {description}
         </div>
-        <HrefOnlyLink target="_blank">
+        <HrefOnlyLink target="_blank" className="mx-auto">
           <Glow blur={blur}>
             <Image
               src={image}
               alt="Ethereal Main Image"
-              className="bg-background mx-auto w-full rounded-lg"
+              className="bg-background mx-auto max-h-72 w-full rounded-lg"
               width={1024}
               height={1280}
             />
@@ -540,5 +504,195 @@ const HomeCard = ({
         </HrefOnlyLink>
       </div>
     </section>
+  );
+};
+const HomeLeaderboard = () => {
+  const { data, isFetched } = useQuery({
+    queryKey: ["leaderboard"],
+    queryFn: (): Promise<
+      { username: string; image: string; score: string }[]
+    > =>
+      new Promise((resolve, reject) => {
+        const memberArray = [];
+        for (let index = 0; index < 5; index++) {
+          memberArray[index] = {
+            username: faker.internet.displayName(),
+            image: faker.image.avatarGitHub(),
+            score: faker.number
+              .bigInt({
+                min: 50,
+                max: (index + 1) * 1000,
+              })
+              .toLocaleString(),
+          };
+        }
+        resolve(
+          memberArray.sort((a, b) => {
+            // Remove commas and convert to number for comparison
+            const scoreA = Number(String(a.score).replace(/,/g, ""));
+            const scoreB = Number(String(b.score).replace(/,/g, ""));
+            return scoreB - scoreA;
+          }),
+        );
+      }),
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    gcTime: 5 * 60 * 1000, // 5 minutes
+  });
+  return (
+    <div className="glass rounded-lg !bg-indigo-950 py-8">
+      <h3 className={classNames(oxanium.className, "title text-center")}>
+        Leaderboard 🏆
+      </h3>
+      {isFetched && data && data.length > 0 && (
+        <div>
+          <div className="grid h-80 grid-cols-3 items-stretch justify-start gap-0 overflow-hidden p-2">
+            {_.at(data.slice(0, 3), [2, 0, 1]).map((item, i) => (
+              <div
+                key={i}
+                className={classNames("relative mx-auto flex w-full flex-col")}
+              >
+                <div
+                  className={classNames({ "h-32": i === 0, "h-64": i === 2 })}
+                ></div>
+                {i === 1 && <div className="text-center text-3xl">👑</div>}
+                <div
+                  className={classNames(
+                    "lb-cut mx-auto flex h-16 w-16 flex-col items-center gap-3 rounded-full p-1",
+                    {
+                      "border border-blue-600 bg-blue-600": i === 0, // 2nd place
+                      "border border-yellow-500 bg-yellow-500": i === 1, // 1st place
+                      "border border-green-600 bg-green-600": i === 2, // 3rd place
+                    },
+                  )}
+                >
+                  <div className="flex h-full w-full items-center justify-center rounded-full bg-white">
+                    <Image
+                      src={item.image}
+                      alt={item.username}
+                      width={36}
+                      height={36}
+                      className="h-full w-full rounded-full border"
+                    />
+                  </div>
+                </div>
+                <div
+                  className={classNames(
+                    "-mt-10 h-full w-full rounded-t-2xl px-3 pt-15 text-center text-sm",
+                    {
+                      "bg-gray-500/20": i !== 1,
+                      "bg-gray-500/55": i === 1,
+                    },
+                  )}
+                >
+                  <span className="block font-bold break-all whitespace-break-spaces">
+                    @{item.username.toLowerCase()}
+                  </span>
+                  <span
+                    className={classNames("block font-mono font-semibold", {
+                      "text-blue-600": i === 0,
+                      "text-yellow-500": i === 1,
+                      "text-green-600": i === 2,
+                    })}
+                  >
+                    {item.score}
+                  </span>
+                  <span className="ml-2 text-3xl">
+                    {i === 1 && "🥇"}
+                    {i === 0 && "🥈"}
+                    {i === 2 && "🥉"}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Marquee = () => {
+  const generateMessage = () => {
+    const generatePersonnelID = () => {
+      return _.sample([
+        faker.internet.displayName(),
+        `${_.sample(["080", "081", "070", "090", "091"])}${faker.string.numeric(8)}`.replace(
+          /^(\d{3})\d{6}(\d{2})$/,
+          "$1******$2",
+        ),
+        `@${faker.internet.displayName({ firstName: faker.person.firstName() })}`,
+      ]) as string;
+    };
+    const generatePrice = (max: number, min: number) => {
+      const amount = Number(
+        faker.finance.amount({
+          max,
+          min,
+          autoFormat: false,
+          dec: 0,
+        }),
+      );
+      return `₦${(amount >= 100000
+        ? Math.round(amount / 100000) * 100000
+        : amount
+      ).toLocaleString("en-NG")}`;
+    };
+    const events = [
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> just registered.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> received a gift.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> withdrew <strong class="underline decoration-dotted underline-offset-2">${generatePrice(1000000, 20000)}</strong> to <strong class="underline decoration-dotted underline-offset-2">${faker.finance.accountNumber()}</strong>.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> joined the new ${_.sample(
+          ["Tiktok", "Snapchat", "Instagram"],
+        )} challenge.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> earned a badge.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> completed a streak.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> referred <strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> and earned the commission of <strong class="underline decoration-dotted underline-offset-2">${generatePrice(3000, 1500)}</strong>.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> unlocked a new level.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> won a prize.`,
+      () =>
+        `<strong class="underline decoration-dotted underline-offset-2">${generatePersonnelID()}</strong> shared a post.`,
+    ];
+    return events[6]();
+    return events[Math.floor(Math.random() * events.length)]();
+  };
+
+  const [messages, setMessages] = useState<string[]>([]);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+
+  // Add a new message every few seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setMessages((prev) => [...prev, generateMessage()]);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="marquee bg-main-800 w-full overflow-hidden py-2 text-white">
+      <div
+        ref={containerRef}
+        className="animate-marquee flex gap-8 whitespace-nowrap"
+      >
+        {messages.map((text, idx) => (
+          <span
+            key={idx}
+            className={classNames(
+              cousine.className,
+              "inline-block text-sm tracking-wider",
+            )}
+            dangerouslySetInnerHTML={{ __html: text }}
+          />
+        ))}
+      </div>
+    </div>
   );
 };

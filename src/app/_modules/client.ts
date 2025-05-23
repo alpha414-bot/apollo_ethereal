@@ -8,6 +8,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { persistQueryClient } from "@tanstack/react-query-persist-client";
+import _ from "lodash";
 import { fetchBlogData, fetchBlogInfo, fetchInfo } from "./query";
 
 export const Client = new QueryClient({
@@ -30,10 +31,10 @@ const localStoragePersister = createSyncStoragePersister({
 persistQueryClient({
   queryClient: Client,
   persister: localStoragePersister,
-  maxAge: 1000 * 60 * 60 * 24 * 14, // 14 days
+  maxAge: _.random(1000 * 60 * 30, 1000 * 60 * 60 * 24), // 30 minutes - 24 hour
   buster: "app-persister", // Add a unique string to bust the cache when needed
   dehydrateOptions: {
-    shouldDehydrateQuery: (query) => query.queryKey[0] === "cookies",
+    shouldDehydrateQuery: (query) => query.queryKey[0] === "leaderboard",
   },
 });
 

@@ -191,7 +191,7 @@ export default function ClientAgentPage() {
         header: "Keywords",
         cell: (info) =>
           !!info.getValue() && (
-            <span className="rounded-lg py-1 text-sm text-main-50 underline underline-offset-2">
+            <span className="text-main-50 rounded-lg py-1 text-sm underline underline-offset-2">
               {_.truncate(info.getValue() as string, {
                 length: 75,
                 omission: " ...",
@@ -273,7 +273,7 @@ export default function ClientAgentPage() {
   return (
     <div
       ref={containerRef}
-      className={classNames("flex px-4 pt-12 pb-12 text-main-50 md:px-10", {
+      className={classNames("main text-main-50 flex", {
         "justify-center": !isFetching || authenticated,
         "justify-start": !isFetching && authenticated,
       })}
@@ -295,12 +295,12 @@ export default function ClientAgentPage() {
                   className="mx-auto w-20"
                 />
               </Link>
-              <h2 className="text-center text-4xl font-bold !text-main-50">
+              <h2 className="!text-main-50 text-center text-4xl font-bold">
                 {_.upperFirst(app.name)} Contact Details
               </h2>
               {data && (
-                <div className="bg-main-400/30 w-full max-w-full rounded-lg px-4 py-2 font-medium text-main-50 xl:max-w-xl">
-                  <h2 className="text-lg font-extrabold text-main-50 underline decoration-dotted underline-offset-4">
+                <div className="bg-main-400/30 text-main-50 w-full max-w-full rounded-lg px-4 py-2 font-medium xl:max-w-xl">
+                  <h2 className="text-main-50 text-lg font-extrabold underline decoration-dotted underline-offset-4">
                     Current Details
                   </h2>
                   <div className="my-3 space-y-3">
@@ -394,7 +394,7 @@ export default function ClientAgentPage() {
                 </button>
               </form>
             </div>
-            <div className="order-first space-y-3 font-bold text-main-50 md:order-last">
+            <div className="text-main-50 order-first space-y-3 font-bold md:order-last">
               <div className="flex flex-col-reverse items-end justify-between gap-6 md:flex-row md:items-start">
                 <h2 className="text-3xl font-black">
                   {editableBlog != null
@@ -403,7 +403,7 @@ export default function ClientAgentPage() {
                 </h2>
                 {editableBlog != null && (
                   <button
-                    className="btn border-2 !border-red-500 !bg-transparent whitespace-nowrap !text-main-50"
+                    className="btn !text-main-50 border-2 !border-red-500 !bg-transparent whitespace-nowrap"
                     onClick={() => {
                       resetBlogForm();
                     }}
@@ -421,7 +421,7 @@ export default function ClientAgentPage() {
                   <div className="inline-flex w-full flex-col items-end gap-6 md:w-auto">
                     <button
                       type="button"
-                      className="btn !inline-block !border-2 !border-red-500 !bg-transparent !text-main-500"
+                      className="btn !text-main-500 !inline-block !border-2 !border-red-500 !bg-transparent"
                       onClick={() => {
                         setBlogValue("images", null);
                       }}
@@ -453,13 +453,13 @@ export default function ClientAgentPage() {
                       )) || (
                         <>
                           {isDragActive ? (
-                            <p className="text-center text-sm font-bold text-main-50">
+                            <p className="text-main-50 text-center text-sm font-bold">
                               Drop the files here ...
                             </p>
                           ) : (
                             <div className="flex flex-col items-center justify-center gap-y-1.5">
                               <svg
-                                className="h-[45px] w-[45px] text-main-50"
+                                className="text-main-50 h-[45px] w-[45px]"
                                 aria-hidden="true"
                                 xmlns="http://www.w3.org/2000/svg"
                                 fill="currentColor"
@@ -468,7 +468,7 @@ export default function ClientAgentPage() {
                                 <path d="m14.707 4.793-4-4a1 1 0 0 0-1.416 0l-4 4a1 1 0 1 0 1.416 1.414L9 3.914V12.5a1 1 0 0 0 2 0V3.914l2.293 2.293a1 1 0 0 0 1.414-1.414Z" />
                                 <path d="M18 12h-5v.5a3 3 0 0 1-6 0V12H2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2Zm-3 5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
                               </svg>
-                              <p className="text-center text-sm font-bold text-main-50">
+                              <p className="text-main-50 text-center text-sm font-bold">
                                 Drag & drop images here.
                               </p>
                             </div>
@@ -482,7 +482,7 @@ export default function ClientAgentPage() {
                           return (
                             <li key={index} className="">
                               {JSON.stringify(item)}
-                              <span className="rounded bg-red-400 px-2 py-1 text-sm font-semibold text-main-50">
+                              <span className="text-main-50 rounded bg-red-400 px-2 py-1 text-sm font-semibold">
                                 {item?.file?.path}
                               </span>
                               <ul className="mt-1 ml-5 space-y-1">

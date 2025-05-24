@@ -491,7 +491,7 @@ const HomeCard = ({
   );
 };
 const HomeLeaderboard = () => {
-  const { data, isFetching } = useQuery({
+  const { data } = useQuery({
     queryKey: ["leaderboard"],
     queryFn: (): Promise<
       { username?: string; image?: string; level?: string; score?: string }[]
@@ -579,7 +579,7 @@ const HomeLeaderboard = () => {
                       "text-green-600": i === 2,
                     })}
                   >
-                    Level {item.level}
+                    Level {item?.level}
                     <br />
                     {item?.score}
                   </span>

@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params?: Promise<any> }) {
     return { title: "" } as Metadata;
   }
   return {
-    title: blog.title,
+    title: `${blog.title} - Ethereal`,
     description: stripHtml(
       _.truncate(blog?.content ?? "", {
         length: 300,
@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: { params?: Promise<any> }) {
       canonical: `/blog/${blog.slug}`,
     },
     openGraph: {
+      siteName: "Ethereal",
       images: "/opengraph-image/blog",
       type: "website",
       url: `${app.BASE_URL}/blog`,

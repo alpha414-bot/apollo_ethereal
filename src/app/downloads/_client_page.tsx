@@ -1,11 +1,13 @@
 "use client";
 import Image from "next/image";
+import { Marquee } from "../_client_page";
 import HrefOnlyLink from "../_components/HrefOnly";
 
 export default function ClientDownloadPage() {
   return (
-    <main className="main">
-      <div className="glass my-6 flex flex-col items-center justify-center space-y-5 rounded-3xl py-9 md:mx-auto md:my-0 md:h-[50vh]">
+    <main className="main space-y-6">
+      <Marquee />
+      <div className="glass !bg-main-950 my-6 flex flex-col items-center justify-center space-y-5 rounded-3xl px-4 py-9 md:mx-auto md:my-0 md:h-[50vh]">
         <div className="space-y-2">
           <h1 className="text-center text-3xl font-bold md:text-6xl">
             Download our mobile app

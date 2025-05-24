@@ -71,6 +71,7 @@ const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
                   id={name}
                   disabled={disabled}
                   type={inputType}
+                  // className={classNames("", "!py-2")}
                   className={classNames(
                     "focus:ring-main-500 mb-0.5 block w-full rounded-lg !border-none border-transparent px-4 pr-10 text-base text-white outline-none placeholder:text-gray-400 focus:!border-none focus:ring-1",
                     {
@@ -78,10 +79,10 @@ const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
                       "py-2": !InputValue || !label,
                       "focus:pt-3 focus:pb-1": !!label,
                       "focus:py-2": !label,
-                      "cursor-not-allowed bg-main-900": !!disabled,
+                      "bg-main-900 cursor-not-allowed": !!disabled,
                       "bg-main-900": !disabled,
                     },
-                    className,
+                    // className,
                   )}
                   onFocus={handleFocus}
                   onBlur={handleBlur}
@@ -160,9 +161,9 @@ const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
         <label
           htmlFor={name}
           className={classNames(
-            "bg-main-500 border-main-500 shadow-main-500 absolute -top-4 left-1.5 mb-0 origin-left scale-75 transform rounded-md border py-0.5 pr-6 pl-4 text-lg font-bold text-white shadow transition-all duration-400",
+            "bg-main-500 border-main-500 shadow-main-500 absolute left-1.5 mb-0 origin-left scale-75 transform rounded-md border py-0.5 pr-6 pl-4 text-sm font-bold text-white shadow transition-all duration-400",
             {
-              "-top-4 opacity-100": focus,
+              "-top-3.5 opacity-100": focus,
               "top-8 opacity-0": !focus,
             },
           )}

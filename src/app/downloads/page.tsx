@@ -3,23 +3,24 @@ import { Metadata } from "next";
 import ClientDownloadPage from "./_client_page";
 
 export const metadata: Metadata = {
-  title: "Download App - Ethereal on Play Store & Apple Store",
+  title: "Download Ethereal App - Productivity & Collaboration Tools for Teams",
   description:
-    "Download the Ethereal App now on Play Store and Apple Store! Experience seamless digital asset management, secure transactions, and innovative blockchain features. Stay connected, manage your assets, and explore the future of decentralized technology with Ethereal.",
+    "Get the Ethereal App for seamless team collaboration, productivity, and project management. Download now for Android and iOS to streamline workflows, communicate efficiently, and boost your team's performance. Trusted by professionals for secure and intuitive teamwork.",
   keywords: [
     "Ethereal App",
+    "Team Collaboration",
+    "Productivity Tools",
+    "Project Management",
     "Download App",
-    "Play Store",
-    "Apple Store",
-    "Digital Asset Management",
-    "Blockchain",
-    "Secure Transactions",
-    "Decentralized Technology",
-    "Crypto Wallet",
-    "Asset Management",
-    "Blockchain Features",
-    "Manage Assets",
-    "Explore Blockchain",
+    "Android App",
+    "iOS App",
+    "Workplace Communication",
+    "Task Management",
+    "Teamwork",
+    "Collaboration Software",
+    "Business Productivity",
+    "Remote Work Tools",
+    "Workflow Management",
   ],
   alternates: {
     canonical: "/downloads",
@@ -29,6 +30,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
+    siteName: "Ethereal",
     images: "/opengraph-image/downloads",
     type: "website",
     url: `${app.BASE_URL}/downloads`,

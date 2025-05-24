@@ -1,6 +1,5 @@
 import app from "@/../package.json";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import classNames from "classnames";
 import type { Metadata } from "next";
@@ -20,16 +19,28 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(app.BASE_URL),
-  title: "Ethereal - Earn, Learn, and Own",
+  title: "Ethereal - Next-Gen Digital Platform for Earning, Learning & Ownership",
   description:
-    "Ethereal is an all-in-one digital platform where you can earn money, build skills, and own shares in the company by participating. Enjoy play-to-earn gaming, creative content, skill-building courses, and a unique ownership model with fractional company shares.",
+    "Discover Ethereal: the leading platform to earn online, master new skills, and own a stake in the future. Join a vibrant community for play-to-earn gaming, creative content, and exclusive courses. Start your journey to financial freedom and personal growth with Ethereal today.",
   generator: "Next.js",
-  keywords: app.keywords,
+  keywords: [
+    "Ethereal",
+    "earn online",
+    "learn new skills",
+    "digital ownership",
+    "play to earn",
+    "online courses",
+    "financial freedom",
+    "community platform",
+    "creative content",
+    "fractional shares",
+    ...(app.keywords || []),
+  ],
   alternates: {
     canonical: "/",
   },
   verification: {
-    google: "iKQI-VrS-0nVY6WdsGAt9QkpQuSiqFnQ95hB4v0Wueg",
+    google: "",
   },
   robots: {
     index: true,
@@ -81,23 +92,19 @@ export default function RootLayout({
           />
           <script
             async
-            src="https://www.googletagmanager.com/gtag/js?id=AW-17019789646"
+            src="https://www.googletagmanager.com/gtag/js?id="
           ></script>
           <script
             dangerouslySetInnerHTML={{
               __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'AW-17019789646');
+
              `,
             }}
           />
           <script
             dangerouslySetInnerHTML={{
               __html: `
-              <!-- Event snippet for Ethereal Get Coupon conversion page In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
-              function gtag_report_conversion(url) { var callback = function () { if (typeof(url) != 'undefined') { window.location = url; } }; gtag('event', 'conversion', { 'send_to': 'AW-17019789646/F2YrCInSkMsaEM7C1bM_', 'value': 1.0, 'currency': 'USD', 'event_callback': callback });return false; }
+              
             `,
             }}
           />
@@ -105,13 +112,15 @@ export default function RootLayout({
         <body className={`${poppins.className} relative antialiased`}>
           <nav className="absolute top-0 right-0 left-0 z-40 flex items-center justify-between bg-transparent px-4 py-4 md:px-12 md:py-5">
             <div className="flex items-center gap-12">
-              <Image
-                src={"/img/logo/logo_t.png"}
-                alt="ethereal logo image"
-                width={422}
-                height={139}
-                className="block w-24 md:w-32"
-              />
+              <Link href="/">
+                <Image
+                  src={"/img/logo/logo_t.png"}
+                  alt="ethereal logo image"
+                  width={422}
+                  height={139}
+                  className="block w-24 md:w-32"
+                />
+              </Link>
               <ul className="hidden gap-x-4 md:flex">
                 {links.map((item, i) => (
                   <li key={i}>
@@ -144,19 +153,18 @@ export default function RootLayout({
 
           <HrefOnlyLink
             target="_blank"
-            className="bg-main-700 fixed right-5 bottom-3 z-50 p-0.5 shadow-md shadow-white"
+            className="bg-main-700 fixed right-5 bottom-28 z-50 p-0.5 shadow-md shadow-white md:bottom-3"
           >
             <Image
               src="/img/ethereal_welcome.png"
               alt="Welcome to Ethereal"
               width={512}
-              className="h-24 w-24"
+              className="h-20 w-20 md:h-24 md:w-24"
               height={512}
             />
           </HrefOnlyLink>
         </body>
       </html>
-      <ReactQueryDevtools />
     </QueryClientProvider>
   );
 }

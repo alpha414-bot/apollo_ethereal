@@ -7,8 +7,8 @@ import HrefOnlyLink from "./HrefOnly";
 
 export default function Footer() {
   return (
-    <footer className="from-main-800 to-main-400 text-main-50 space-y-12 rounded-none bg-gradient-to-tl from-25% py-12 pb-32 text-center text-base md:pb-7">
-      <div className="space-y-2">
+    <footer className="from-main-600 to-main-700 text-main-50 space-y-12 rounded-none bg-gradient-to-tl from-25% pt-12 pb-32 text-center text-base md:pb-7">
+      <div className="hidden space-y-2">
         <p className="text-lg font-semibold underline underline-offset-4">
           Contact Us:
         </p>
@@ -42,7 +42,7 @@ export default function Footer() {
           </HrefOnlyLink>
         </section>
       </div>
-      <Link href={"/"} className="mx-auto inline-block">
+      <Link href={"/"} className="mx-auto hidden">
         <Image
           src="/img/logo/logo_h_t.png"
           alt="Ethereal Logo"

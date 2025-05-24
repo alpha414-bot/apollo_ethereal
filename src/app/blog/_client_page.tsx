@@ -66,7 +66,7 @@ const BlogItem: FC<BlogItemInterface> = ({
       >
         <div
           className={classNames(
-            "bg-main-400/75 w-full bg-center bg-no-repeat",
+            "bg-main-300/75 w-full bg-center bg-no-repeat",
             {
               "h-72 rounded-t-xl": align == "col",
               "h-full min-h-72 rounded-tl-xl rounded-tr-xl rounded-bl-none md:min-h-auto md:rounded-tr-none md:rounded-bl-xl":
@@ -219,7 +219,7 @@ export default function ClientBlogPage() {
                 {hasNextPage && (
                   <button
                     type="button"
-                    className="btn mx-auto mt-6"
+                    className="btn !block !mx-auto mt-6"
                     onClick={() => fetchNextPage()}
                   >
                     Load More

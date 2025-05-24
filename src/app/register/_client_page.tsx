@@ -39,7 +39,7 @@ export default function ClientRegisterPage() {
           </h2>
         </div>
         {formState == 0 && (
-          <div className="space-y-8 py-5">
+          <div className="space-y-4 md:space-y-8 py-5">
             <Input
               control={control}
               id="first_name"
@@ -120,7 +120,7 @@ export default function ClientRegisterPage() {
                     className={classNames(
                       "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
                       {
-                        "border-main-500 border-2": packageType == i,
+                        "border-main-500 border-4 md:border-2": packageType == i,
                       },
                     )}
                     key={i}

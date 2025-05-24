@@ -15,7 +15,7 @@ export default function Glow({
       {/* Underlying Gradient Div*/}
       <div
         className={classNames(
-          "animate-tilt to-main-500 absolute h-full w-full rounded-lg bg-gradient-to-br from-white via-red-200",
+          "animate-tilt to-main-500 via-main-200 absolute h-full w-full rounded-lg bg-gradient-to-br from-white",
           {
             blur: !!blur,
             "glow-cut": cut,

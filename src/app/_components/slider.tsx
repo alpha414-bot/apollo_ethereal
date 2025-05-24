@@ -40,6 +40,13 @@ export default function Slick(config: Settings) {
               },
             },
           ],
+          customPaging: () => <div></div>,
+          dotsClass: "py-2",
+          appendDots: (dots: React.ReactNode[]) => (
+            <div>
+              <ul className="custom-slick-dot">{dots}</ul>
+            </div>
+          ),
           ...config,
         }}
       />

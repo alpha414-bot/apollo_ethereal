@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params?: Promise<any> }) {
     },
     openGraph: {
       siteName: "Ethereal",
-      images: "/opengraph-image/blog",
+      images: `/blog/${blog.slug}/opengraph-image`,
       type: "website",
       url: `${app.BASE_URL}/blog`,
       countryName: "Nigeria",

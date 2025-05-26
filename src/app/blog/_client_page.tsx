@@ -186,12 +186,6 @@ export default function ClientBlogPage() {
                         arrowClassName="block animate-slideleft md:!-left-9"
                       />
                     ),
-                    customPaging: () => <></>,
-                    appendDots: (dots: React.ReactNode[]) => (
-                      <div>
-                        <ul className="custom-slick-dot">{dots}</ul>
-                      </div>
-                    ),
                   }}
                 >
                   {featuredBlogData.map((item, index) => (
@@ -219,7 +213,7 @@ export default function ClientBlogPage() {
                 {hasNextPage && (
                   <button
                     type="button"
-                    className="btn !block !mx-auto mt-6"
+                    className="btn !mx-auto mt-6 !block"
                     onClick={() => fetchNextPage()}
                   >
                     Load More

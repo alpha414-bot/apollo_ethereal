@@ -9,6 +9,7 @@ import Link from "next/link";
 import Footer from "./_components/footer";
 import HrefOnlyLink from "./_components/HrefOnly";
 import { Client } from "./_modules/client";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -19,7 +20,8 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(app.BASE_URL),
-  title: "Ethereal - Next-Gen Digital Platform for Earning, Learning & Ownership",
+  title:
+    "Ethereal - Next-Gen Digital Platform for Earning, Learning & Ownership",
   description:
     "Discover Ethereal: the leading platform to earn online, master new skills, and own a stake in the future. Join a vibrant community for play-to-earn gaming, creative content, and exclusive courses. Start your journey to financial freedom and personal growth with Ethereal today.",
   generator: "Next.js",
@@ -80,7 +82,7 @@ export default function RootLayout({
   ];
   return (
     <QueryClientProvider client={Client}>
-      <SpeedInsights />
+      <Analytics />
       <html lang="en">
         <head>
           <link

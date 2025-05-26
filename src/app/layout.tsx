@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
-    google: "",
+    google: "Ox4LQnS9sbzSHlkckr2u_wlBdsmtmEs1b-36c0ezi_M",
   },
   robots: {
     index: true,

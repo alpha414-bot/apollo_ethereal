@@ -1,6 +1,6 @@
 import app from "@/../package.json";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
 import classNames from "classnames";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
@@ -9,7 +9,6 @@ import Link from "next/link";
 import Footer from "./_components/footer";
 import HrefOnlyLink from "./_components/HrefOnly";
 import { Client } from "./_modules/client";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -106,7 +105,8 @@ export default function RootLayout({
           <script
             dangerouslySetInnerHTML={{
               __html: `
-              
+              <!-- Event snippet for Sign-up conversion page In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+              function gtag_report_conversion(url)  { var callback = function () { if (typeof(url) != 'undefined') { window.location = url; } }; gtag('event', 'conversion', { 'send_to': 'AW-17116377888/j_jcCNDXis4aEKDm3OE_', 'value': 1.0, 'currency': 'USD', 'event_callback': callback }); return false; }
             `,
             }}
           />

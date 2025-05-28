@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "Best Social Media Nigeria",
   ],
   alternates: {
-    canonical: "/register",
+    canonical: "/signup",
   },
   robots: {
     index: true,
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: "Ethereal",
-    images: "/opengraph-image/register",
+    images: "/opengraph-image/signup",
     type: "website",
-    url: `${app.BASE_URL}/register`,
+    url: `${app.BASE_URL}/signup`,
     countryName: "Nigeria",
   },
 };

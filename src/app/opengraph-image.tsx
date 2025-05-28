@@ -46,7 +46,7 @@ export function generateImageMetadata() {
       id: "downloads",
     },
     {
-      id: "register",
+      id: "signup",
     },
   ];
 }
@@ -75,7 +75,7 @@ export default async function Image({ id }: { id: string }) {
       id == "about" ||
       id == "blog" ||
       id == "downloads" ||
-      id == "register"
+      id == "signup"
     ) {
       const url = {
         home: {
@@ -101,9 +101,9 @@ export default async function Image({ id }: { id: string }) {
           description:
             "Access Ethereal on any device. Play, post, earn—all in one app",
         },
-        register: {
-          url: "/register",
-          title: "Register",
+        signup: {
+          url: "/signup",
+          title: "Signup",
           description:
             "Register now in just a minute. Earn daily from posting content",
         },

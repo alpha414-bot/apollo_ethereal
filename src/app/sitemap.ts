@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${app.BASE_URL}/register`,
+      url: `${app.BASE_URL}/signup`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

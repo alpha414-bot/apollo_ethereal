@@ -133,8 +133,8 @@ export default function RootLayout({
                 ))}
               </ul>
             </div>
-            <Link href={"/register"} className="btn">
-              Register
+            <Link href={"/signup"} className="btn">
+              Signup
             </Link>
           </nav>
           {children}

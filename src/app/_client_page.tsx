@@ -80,8 +80,8 @@ export default function ClientHomePage() {
               </strong>
             </p>
             <div className="flex flex-col items-center gap-x-4 gap-y-5 md:flex-row md:items-stretch">
-              <Link href={"/register"} className="btn !px-8 md:!text-lg">
-                Register
+              <Link href={"/signup"} className="btn !px-8 md:!text-lg">
+                Signup
               </Link>
               <div className="flex items-center gap-x-4 gap-y-3">
                 <HrefOnlyLink target="_blank">
@@ -118,6 +118,7 @@ export default function ClientHomePage() {
           <Badge title="Ethereal: Rewards on Gaming" />
           <div className="grid grid-cols-1 gap-x-8 gap-y-5 md:grid-cols-1">
             <div className="grid grid-cols-1 items-start gap-x-8 gap-y-5 md:grid-cols-2">
+              {isClient && <HomeLeaderboard />}
               <div className="glass space-y-6 !rounded-t-3xl !bg-emerald-950 p-6">
                 <div className="space-y-2">
                   <h2 className="text-2xl font-semibold">
@@ -155,7 +156,6 @@ export default function ClientHomePage() {
                   </div>
                 </div>
               </div>
-              {isClient && <HomeLeaderboard />}
             </div>
           </div>
           <HomeCard
@@ -308,9 +308,9 @@ export default function ClientHomePage() {
         </section>
         <section className="space-y-6">
           <section className="flex flex-col items-center justify-center gap-x-4 gap-y-4 md:flex-row">
-            <Link href="/register" className="btn w-full md:w-auto">
+            <Link href="/signup" className="btn w-full md:w-auto">
               <i className="fa-solid fa-user-plus"></i>
-              <span>Register</span>
+              <span>Signup</span>
             </Link>
             <Link
               href="/downloads"

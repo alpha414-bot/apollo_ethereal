@@ -50,6 +50,7 @@
     "react-dom": "^19.0.0",
     "react-dropzone": "^14.3.8",
     "react-hook-form": "^7.56.3",
+    "react-paystack": "^6.0.0",
     "react-slick": "^0.30.3",
     "schema-dts": "^1.1.5",
     "slate": "^0.114.0",

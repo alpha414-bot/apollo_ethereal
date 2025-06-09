@@ -3,17 +3,50 @@
 import classNames from "classnames";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import HrefOnlyLink from "../_components/HrefOnly";
 import Input from "../_components/input";
 import { useAgentInfo } from "../_modules/client";
+import dynamic from "next/dynamic";
+
+interface PaystackReference {
+  reference: string;
+  // ... add other fields if needed
+}
+
+const PaystackConsumer = dynamic(
+  () => import("react-paystack").then((mod) => mod.PaystackConsumer),
+  { ssr: false },
+);
 
 export default function ClientRegisterPage() {
   const [formState, setFormState] = useState<number>(0);
   const [packageType, setPackageType] = useState<number | null>(null);
-  const { control } = useForm();
+  const { control, watch } = useForm();
   const { data } = useAgentInfo();
+  const handleSuccess = useCallback(
+    (ref: PaystackReference) => {
+      const email = watch("email");
+      const text = `Hello Director, I have successfully made payment for *Ethereal ${
+        packageType == 0 ? "Standard (NGN9,000)" : "Extra (NGN14,000)"
+      } plan*. Here is my reference invoice number: ${
+        ref?.reference
+      } and my email is ${email}.`;
+
+      if (typeof window !== "undefined") {
+        window.open(`https://wa.me/${data?.phone}?text=${text}`, "_parent");
+      }
+    },
+    [watch, data?.phone, packageType],
+  );
+
+  // you can call this function anything
+  const onClose = () => {
+    // implementation for  whatever you want to do when the Paystack dialog closed.
+    console.log("closed");
+  };
+
   return (
     <div className="main">
       <form
@@ -29,7 +62,7 @@ export default function ClientRegisterPage() {
             <Image
               src="/img/logo/logo_t.png"
               alt=""
-              className="hidden mx-auto w-32"
+              className="mx-auto hidden w-32"
               width={512}
               height={512}
             />
@@ -39,7 +72,7 @@ export default function ClientRegisterPage() {
           </h2>
         </div>
         {formState == 0 && (
-          <div className="space-y-4 md:space-y-8 py-5">
+          <div className="space-y-4 py-5 md:space-y-8">
             <Input
               control={control}
               id="first_name"
@@ -81,6 +114,13 @@ export default function ClientRegisterPage() {
           <div className="space-y-4 py-5">
             <Input
               control={control}
+              id="email"
+              name="email"
+              placeholder="Enter Email Address"
+              label="Email"
+            />
+            <Input
+              control={control}
               id="password"
               name="password"
               placeholder="Enter Password"
@@ -100,10 +140,13 @@ export default function ClientRegisterPage() {
               </HrefOnlyLink>
             </p>
             <div className="space-y-3">
-              <label htmlFor="select_package" className="block font-medium">
-                Select Package
+              <label
+                className="block font-medium underline decoration-dotted underline-offset-2"
+                htmlFor="select_package"
+              >
+                Purchase Plan Now
               </label>
-              <div className="mt-3 grid grid-cols-2 gap-4 md:gap-12">
+              <div className="mt-3 grid grid-rows-2 gap-4 md:gap-12">
                 {[
                   {
                     img: "/img/ethereal_standard.jpg",
@@ -116,51 +159,98 @@ export default function ClientRegisterPage() {
                     price: 14000,
                   },
                 ].map((item, i) => (
-                  <div
-                    className={classNames(
-                      "group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
-                      {
-                        "border-main-500 border-4 md:border-2": packageType == i,
-                      },
-                    )}
+                  <PaystackConsumer
                     key={i}
-                    onClick={() => setPackageType(i)}
+                    email={watch("email") || "user@gmail.com"}
+                    amount={(item.price + 100) * 100}
+                    publicKey="pk_live_7d31e772d848a6239b8e2a4b07b947d2d0b42113"
+                    subaccount="ACCT_ue2ge6ky2vtytv0"
+                    transaction_charge={item.price * 100}
+                    metadata={{
+                      custom_fields: [
+                        {
+                          display_name: "First Name",
+                          variable_name: "first_name",
+                          value: watch("first_name"),
+                        },
+                        {
+                          display_name: "Last Name",
+                          variable_name: "last_name",
+                          value: watch("last_name"),
+                        },
+                        {
+                          display_name: "App",
+                          variable_name: "app",
+                          value: "Ethereal",
+                        },
+                      ],
+                    }}
+                    onSuccess={handleSuccess as any}
                   >
-                    <Image
-                      alt={`Ethereal ${item.title} subscription plan`}
-                      src={item.img}
-                      className="max-h-52 object-contain md:max-h-64"
-                      width={2048}
-                      height={2560}
-                    />
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center transition-all duration-500 ease-out group-hover:opacity-0">
-                      <p className="text-lg font-semibold underline decoration-dotted underline-offset-2">
-                        {item.title}
-                      </p>
-                      <div className="space-y-1">
-                        <p className="text-lg font-bold tracking-wide">
-                          ₦{item.price}
-                        </p>
-                        <p className="text-xs font-medium tracking-widest line-through">
-                          ₦{item.price + 5000}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                    {({ initializePayment }: any) => (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const email = watch("email");
+                          setPackageType(i);
+                          if (!email) {
+                            if (typeof window !== "undefined") {
+                              window.alert("Email cannot be empty!!");
+                            }
+                            return;
+                          }
+                          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                          if (!emailRegex.test(email)) {
+                            if (typeof window !== "undefined") {
+                              window.alert("Email is not valid for use!");
+                            }
+                            return;
+                          }
+                          initializePayment(handleSuccess, onClose);
+                        }}
+                      >
+                        <div
+                          className={classNames(
+                            "group relative grid cursor-pointer grid-cols-3 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
+                            {
+                              "border-main-500 border-2": packageType == i,
+                            },
+                          )}
+                        >
+                          <Image
+                            alt={`Ethereal ${item.title} subscription plan`}
+                            src={item.img}
+                            className="max-h-52 object-contain md:max-h-64"
+                            width={2048}
+                            height={2560}
+                          />
+                          <div className="inset-0 col-span-2 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center transition-all duration-500 ease-out">
+                            <p className="text-base font-semibold">
+                              Name:{" "}
+                              <span className="underline decoration-dotted underline-offset-2">
+                                {item.title}{" "}
+                              </span>
+                            </p>
+                            <div className="space-y-1">
+                              <p className="text-base font-bold tracking-wide">
+                                Price:{" "}
+                                <span className="underline decoration-dotted underline-offset-2">
+                                  ₦{item.price}
+                                </span>
+                              </p>
+                              <p className="text-xs font-medium tracking-widest line-through">
+                                ₦{item.price + 5000}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    )}
+                  </PaystackConsumer>
                 ))}
               </div>
             </div>
-            <div className="flex items-center gap-x-2">
-              <input
-                name="terms-and-condition"
-                type="checkbox"
-                id="terms-and-condition"
-                className="checked:!bg-main-500 !inline !max-h-0.5 !max-w-0.5 cursor-pointer !appearance-none rounded-sm border-2"
-              />
-              <label htmlFor="terms-and-condition">
-                Accept terms and conditions
-              </label>
-            </div>
+
             <div className="flex items-center justify-between gap-x-5">
               <button
                 type="button"

@@ -133,18 +133,13 @@ export default function ClientRegisterPage() {
               placeholder="Enter Coupon Code"
               label="Coupon Code"
             />
-            <p className="text-center">
-              Don't have a code?{" "}
-              <HrefOnlyLink target="_blank" className="text-main-500">
-                Get code here
-              </HrefOnlyLink>
-            </p>
+
             <div className="space-y-3">
               <label
                 className="block font-medium underline decoration-dotted underline-offset-2"
                 htmlFor="select_package"
               >
-                Purchase Plan Now
+                To Get Coupon Code, Select one of the plans below
               </label>
               <div className="mt-3 grid grid-rows-2 gap-4 md:gap-12">
                 {[
@@ -250,7 +245,18 @@ export default function ClientRegisterPage() {
                 ))}
               </div>
             </div>
-
+            <div className="itemse-center flex justify-center">
+              <span className="text-center">
+                If You Need more Explanation on Ethereal, or You have Any Issue
+                with Making Payment, Click{" "}
+                <Link
+                  href={data?.whatsapp_link || "#"}
+                  className="text-center underline decoration-dotted underline-offset-2"
+                >
+                  Here To Contact Our Support Team
+                </Link>
+              </span>
+            </div>
             <div className="flex items-center justify-between gap-x-5">
               <button
                 type="button"

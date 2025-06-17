@@ -133,7 +133,6 @@ export default function ClientRegisterPage() {
               placeholder="Enter Coupon Code"
               label="Coupon Code"
             />
-
             <div className="space-y-3">
               <label
                 className="block font-medium underline decoration-dotted underline-offset-2"

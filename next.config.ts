@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   distDir: "build",
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

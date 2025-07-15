@@ -156,10 +156,10 @@ export default function ClientRegisterPage() {
                   <PaystackConsumer
                     key={i}
                     email={watch("email") || "user@gmail.com"}
-                    amount={(item.price + 100) * 100}
-                    publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
+                     amount={(item.price + 100) * 100}
+                     publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
                     subaccount="ACCT_l8fa89p9e1mwz4z"
-                    transaction_charge={(item.price + 100) * 100}
+                    transaction_charge={0}
                     metadata={{
                       custom_fields: [
                         {

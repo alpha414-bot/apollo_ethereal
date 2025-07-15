@@ -159,7 +159,7 @@ export default function ClientRegisterPage() {
                      amount={(item.price + 100) * 100}
                       publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
                     subaccount="ACCT_l8fa89p9e1mwz4z"
-                    transaction_charge={(item.price+100)*100}
+                    transaction_charge={100*100}
                     metadata={{
                       custom_fields: [
                         {
@@ -175,7 +175,7 @@ export default function ClientRegisterPage() {
                         {
                           display_name: "App",
                           variable_name: "app",
-                          value: "therealregistration.com.ng",
+                          value: "etherealregistration.com.ng",
                         },
                       ],
                     }}

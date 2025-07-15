@@ -28,7 +28,7 @@ export default function ClientRegisterPage() {
   const handleSuccess = useCallback(
     (ref: PaystackReference) => {
       const email = watch("email");
-      const text = `Hello Director, I have successfully made payment for *Ethereal ${
+      const text = `Hello Manager, I have successfully made payment for *Ethereal ${
         packageType == 0 ? "Standard (NGN9,000)" : "Extra (NGN14,000)"
       } plan*. Here is my reference invoice number: ${
         ref?.reference

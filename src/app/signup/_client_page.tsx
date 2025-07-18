@@ -17,7 +17,7 @@ interface PaystackReference {
 
 const PaystackConsumer = dynamic(
   () => import("react-paystack").then((mod) => mod.PaystackConsumer),
-  { ssr: false },
+  { ssr: false }
 );
 
 export default function ClientRegisterPage() {
@@ -38,7 +38,7 @@ export default function ClientRegisterPage() {
         window.open(`https://wa.me/${data?.phone}?text=${text}`, "_parent");
       }
     },
-    [watch, data?.phone, packageType],
+    [watch, data?.phone, packageType]
   );
 
   // you can call this function anything
@@ -156,10 +156,10 @@ export default function ClientRegisterPage() {
                   <PaystackConsumer
                     key={i}
                     email={watch("email") || "user@gmail.com"}
-                     amount={(item.price + 100) * 100}
-                      publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
+                    amount={(item.price + 100) * 100}
+                    publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
                     subaccount="ACCT_l8fa89p9e1mwz4z"
-                    transaction_charge={100*100}
+                    transaction_charge={100 * 100}
                     metadata={{
                       custom_fields: [
                         {
@@ -187,20 +187,21 @@ export default function ClientRegisterPage() {
                         onClick={() => {
                           const email = watch("email");
                           setPackageType(i);
-                          if (!email) {
-                            if (typeof window !== "undefined") {
-                              window.alert("Email cannot be empty!!");
-                            }
-                            return;
-                          }
-                          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                          if (!emailRegex.test(email)) {
-                            if (typeof window !== "undefined") {
-                              window.alert("Email is not valid for use!");
-                            }
-                            return;
-                          }
-                          initializePayment(handleSuccess, onClose);
+                          // if (!email) {
+                          //   if (typeof window !== "undefined") {
+                          //     window.alert("Email cannot be empty!!");
+                          //   }
+                          //   return;
+                          // }
+                          // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                          // if (!emailRegex.test(email)) {
+                          //   if (typeof window !== "undefined") {
+                          //     window.alert("Email is not valid for use!");
+                          //   }
+                          //   return;
+                          // }
+                          // initializePayment(handleSuccess, onClose);
+                          window.open(data?.whatsapp_link, "_blank");
                         }}
                       >
                         <div
@@ -208,7 +209,7 @@ export default function ClientRegisterPage() {
                             "group relative grid cursor-pointer grid-cols-3 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
                             {
                               "border-main-500 border-2": packageType == i,
-                            },
+                            }
                           )}
                         >
                           <Image

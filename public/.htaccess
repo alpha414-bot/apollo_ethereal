@@ -1,0 +1,21 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# 🔒 Disable directory listing
+Options -Indexes
+
+# 🌐 Force trailing slash removal
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# ✅ Serve existing .html files if they match the path (e.g., /agent → agent.html)
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# ✅ Serve index.html when path is root
+RewriteRule ^$ /index.html [L]
+
+# ❌ If file or dir doesn't exist, show 404.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /404.html [L]

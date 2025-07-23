@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     siteName: "Ethereal",
-    images: "/opengraph-image/downloads",
+    images: "/opengraph-image.png",
     type: "website",
     url: `${app.BASE_URL}/downloads`,
     countryName: "Nigeria",

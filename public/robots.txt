@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /private/, /agent/
+
+Sitemap: https://etherealregistration.com.ng/sitemap.xml

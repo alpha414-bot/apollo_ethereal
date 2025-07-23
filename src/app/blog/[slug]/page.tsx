@@ -1,5 +1,4 @@
 import app from "@/../package.json";
-import { fetchBlogInfo } from "@/app/_modules/query";
 import { fm, stripHtml } from "@/app/_modules/utils";
 import _ from "lodash";
 import moment from "moment";
@@ -7,14 +6,22 @@ import { Metadata } from "next";
 import Script from "next/script";
 import { BlogPosting, WithContext } from "schema-dts";
 import ClientBlogPreviewPage from "./_client_page";
+// Preloaded static blog data
+import { Timestamp } from "firebase/firestore";
+import allBlogs from "./blogs.json";
 
-export async function generateMetadata({ params }: { params?: Promise<any> }) {
-  const blog = await fetchBlogInfo((data: any) => data, (await params).slug);
-  if (!blog) {
-    return { title: "" } as Metadata;
-  }
+export async function generateStaticParams() {
+  return allBlogs.map((blog) => ({
+    slug: blog.slug,
+  }));
+}
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const blog = allBlogs.find((b: any) => b.slug === params.slug);
+  if (!blog) return { title: "" };
+
   return {
-    title: `${blog.title} - Ethereal`,
+    title: blog.title,
     description: stripHtml(
       _.truncate(blog?.content ?? "", {
         length: 300,
@@ -25,22 +32,21 @@ export async function generateMetadata({ params }: { params?: Promise<any> }) {
       canonical: `/blog/${blog.slug}`,
     },
     openGraph: {
-      siteName: "Ethereal",
-      images: `/blog/${blog.slug}/opengraph-image`,
+      images: `/opengraph-image.png`,
       type: "website",
       url: `${app.BASE_URL}/blog`,
       countryName: "Nigeria",
+      siteName: "Ethereal",
     },
-  } as Metadata;
+  };
 }
 
-export default async function Page({ params }: { params: any }) {
-  const slug = (await params).slug;
-  const data = await fetchBlogInfo((data: any) => data, (await params).slug);
-  const image = _.find(
-    data?.images?.srcset,
-    (e) => Number(e?.width) == 3000,
-  )?.path;
+export default function Page({ params }: { params: { slug: string } }) {
+  const slug = params.slug;
+  const data = allBlogs.find((b: any) => b.slug === slug);
+
+  const image = _.find(data?.images?.srcset, (e) => Number(e?.width) == 3000)?.path;
+
   return (
     <>
       <Script type="application/ld+json">
@@ -56,10 +62,10 @@ export default async function Page({ params }: { params: any }) {
           ),
           image: image
             ? _.map(
-                data?.images?.srcset,
-                (e) =>
-                  `${app.backend_media_url}/${e.path?.replace("assets/", "")}`,
-              )
+              data?.images?.srcset,
+              (e) =>
+                `${app.backend_media_url}/${e.path?.replace("assets/", "")}`,
+            )
             : [`${app.BASE_URL}/img/logo.svg`],
           url: `/blog/${slug}`,
           author: {
@@ -67,8 +73,8 @@ export default async function Page({ params }: { params: any }) {
             name: "Alpha",
             url: "https://www.linkedin.com/in/miracle-adigun/",
           },
-          datePublished: moment(fm(data?.createdAt)).toISOString(),
-          dateModified: moment(fm(data?.updatedAt)).toISOString(),
+          datePublished: moment(fm(data?.createdAt as Timestamp)).toISOString(),
+          dateModified: moment(fm(data?.updatedAt as Timestamp)).toISOString(),
           mainEntityOfPage: {
             "@type": "WebPage",
             "@id": `/blog/${slug}`,

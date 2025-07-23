@@ -28,6 +28,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack --port=5173",
+    "generate:slugs": "npx tsx src/scripts/blog.ts",
+    "generate:sitemap": "npx tsx src/scripts/sitemap.ts",
+    "build:all": "npm run generate:sitemap && npm run generate:slugs && next build  --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "next lint"

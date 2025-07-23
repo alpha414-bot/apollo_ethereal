@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     nocache: false,
   },
   openGraph: {
-    images: "/opengraph-image/not-found",
+    images: "/opengraph-image.png",
     type: "website",
     url: `${app.BASE_URL}/not-found`,
     countryName: "Nigeria",

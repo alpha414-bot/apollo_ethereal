@@ -1,14 +1,14 @@
 "use client";
 
+import app from "@/../package.json";
 import classNames from "classnames";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useState, useCallback } from "react";
+import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
-import HrefOnlyLink from "../_components/HrefOnly";
 import Input from "../_components/input";
 import { useAgentInfo } from "../_modules/client";
-import dynamic from "next/dynamic";
 
 interface PaystackReference {
   reference: string;
@@ -28,11 +28,9 @@ export default function ClientRegisterPage() {
   const handleSuccess = useCallback(
     (ref: PaystackReference) => {
       const email = watch("email");
-      const text = `Hello Manager, I have successfully made payment for *Ethereal ${
-        packageType == 0 ? "Standard (NGN9,000)" : "Extra (NGN14,000)"
-      } plan*. Here is my reference invoice number: ${
-        ref?.reference
-      } and my email is ${email}.`;
+      const text = `Hello Manager, I have successfully made payment for *Ethereal ${packageType == 0 ? "Standard (NGN9,000)" : "Extra (NGN14,000)"
+        } plan*. Here is my reference invoice number: ${ref?.reference
+        } and my email is ${email}.`;
 
       if (typeof window !== "undefined") {
         window.open(`https://wa.me/${data?.phone}?text=${text}`, "_parent");
@@ -152,97 +150,123 @@ export default function ClientRegisterPage() {
                     title: "Extra",
                     price: 14000,
                   },
-                ].map((item, i) => (
-                  <PaystackConsumer
-                    key={i}
-                    email={watch("email") || "user@gmail.com"}
-                    amount={(item.price + 100) * 100}
-                    publicKey="pk_live_767d26edb4e33498304fa0af48826a216e6d538a"
-                    subaccount="ACCT_l8fa89p9e1mwz4z"
-                    transaction_charge={100 * 100}
-                    metadata={{
-                      custom_fields: [
-                        {
-                          display_name: "First Name",
-                          variable_name: "first_name",
-                          value: watch("first_name"),
-                        },
-                        {
-                          display_name: "Last Name",
-                          variable_name: "last_name",
-                          value: watch("last_name"),
-                        },
-                        {
-                          display_name: "App",
-                          variable_name: "app",
-                          value: "etherealregistration.com.ng",
-                        },
-                      ],
-                    }}
-                    onSuccess={handleSuccess as any}
-                  >
-                    {({ initializePayment }: any) => (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const email = watch("email");
-                          setPackageType(i);
-                          // if (!email) {
-                          //   if (typeof window !== "undefined") {
-                          //     window.alert("Email cannot be empty!!");
-                          //   }
-                          //   return;
-                          // }
-                          // const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                          // if (!emailRegex.test(email)) {
-                          //   if (typeof window !== "undefined") {
-                          //     window.alert("Email is not valid for use!");
-                          //   }
-                          //   return;
-                          // }
-                          // initializePayment(handleSuccess, onClose);
-                          window.open(data?.whatsapp_link, "_blank");
-                        }}
-                      >
-                        <div
-                          className={classNames(
-                            "group relative grid cursor-pointer grid-cols-3 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
-                            {
-                              "border-main-500 border-2": packageType == i,
+                ].map((item, i) => {
+                  const mainSubaccount = 'ACCT_p1ton9autzu4eve' // agent subaccount
+                  const fee = 100 * 100
+                  const amountWithoutFee = item.price * 100;
+                  const amount = amountWithoutFee + fee;
+                  return (
+                    <PaystackConsumer
+                      key={i}
+                      email={watch("email") || "user@gmail.com"}
+                      amount={amount}
+                      publicKey="pk_live_1b68d529a32ca1f1a806d89c74c1e29dc24e1654"
+                      split={{
+                        "type": "flat",
+                        "bearer_type": "subaccount",
+                        "bearer_subaccount": mainSubaccount,
+                        "subaccounts": [
+                          // Main Owner Account
+                          {
+                            "subaccount": mainSubaccount,
+                            "share": amountWithoutFee
+                          },
+                          // Transaction Fee Account
+                          {
+                            "subaccount": "ACCT_vzl8oayprs419gk",
+                            "share": fee,
+                          }
+                        ]
+                      }}
+                      metadata={{
+                        custom_fields: [
+                          {
+                            display_name: "First Name",
+                            variable_name: "first_name",
+                            value: watch("first_name"),
+                          },
+                          {
+                            display_name: "Last Name",
+                            variable_name: "last_name",
+                            value: watch("last_name"),
+                          },
+                          {
+                            display_name: "App",
+                            variable_name: "app",
+                            value: "etherealregistration.com.ng",
+                          },
+                        ],
+                      }}
+                      onSuccess={handleSuccess as any}
+                    >
+                      {({ initializePayment }: any) => (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const email = watch("email");
+                            setPackageType(i);
+                            if (app.isPaystackEnabled) {
+                              // Paystack integration is enabled, run validation
+                              if (!email) {
+                                if (typeof window !== "undefined") {
+                                  window.alert("Email cannot be empty!!");
+                                }
+                                return;
+                              }
+                              const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                              if (!emailRegex.test(email)) {
+                                if (typeof window !== "undefined") {
+                                  window.alert("Email is not valid for use!");
+                                }
+                                return;
+                              }
+                              return initializePayment(handleSuccess, onClose);
+                            } else {
+                              // No integration, just open agent whatsApp link
+                              return window.open(data?.whatsapp_link, "_blank");
                             }
-                          )}
+                          }}
                         >
-                          <Image
-                            alt={`Ethereal ${item.title} subscription plan`}
-                            src={item.img}
-                            className="max-h-52 object-contain md:max-h-64"
-                            width={2048}
-                            height={2560}
-                          />
-                          <div className="inset-0 col-span-2 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center transition-all duration-500 ease-out">
-                            <p className="text-base font-semibold">
-                              Name:{" "}
-                              <span className="underline decoration-dotted underline-offset-2">
-                                {item.title}{" "}
-                              </span>
-                            </p>
-                            <div className="space-y-1">
-                              <p className="text-base font-bold tracking-wide">
-                                Price:{" "}
+                          <div
+                            className={classNames(
+                              "group relative grid cursor-pointer grid-cols-3 items-center justify-center gap-3 overflow-hidden rounded-2xl bg-gray-900",
+                              {
+                                "border-main-500 border-2": packageType == i,
+                              }
+                            )}
+                          >
+                            <Image
+                              alt={`Ethereal ${item.title} subscription plan`}
+                              src={item.img}
+                              className="max-h-52 object-contain md:max-h-64"
+                              width={2048}
+                              height={2560}
+                            />
+                            <div className="inset-0 col-span-2 flex flex-col items-center justify-center gap-2 bg-gray-900/75 text-center transition-all duration-500 ease-out">
+                              <p className="text-base font-semibold">
+                                Name:{" "}
                                 <span className="underline decoration-dotted underline-offset-2">
-                                  ₦{item.price}
+                                  {item.title}{" "}
                                 </span>
                               </p>
-                              <p className="text-xs font-medium tracking-widest line-through">
-                                ₦{item.price + 5000}
-                              </p>
+                              <div className="space-y-1">
+                                <p className="text-base font-bold tracking-wide">
+                                  Price:{" "}
+                                  <span className="underline decoration-dotted underline-offset-2">
+                                    ₦{item.price}
+                                  </span>
+                                </p>
+                                <p className="text-xs font-medium tracking-widest line-through">
+                                  ₦{item.price + 5000}
+                                </p>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </button>
-                    )}
-                  </PaystackConsumer>
-                ))}
+                        </button>
+                      )}
+                    </PaystackConsumer>
+                  )
+                })}
               </div>
             </div>
             <div className="itemse-center flex justify-center">

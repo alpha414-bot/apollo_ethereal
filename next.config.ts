@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   output: "export",
-  distDir: "build",
+  distDir: "public_html",
   images: {
     unoptimized: true,
     remotePatterns: [

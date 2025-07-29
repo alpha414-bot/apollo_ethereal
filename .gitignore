@@ -18,6 +18,7 @@
 /out/
 
 # production
+/public_html/
 
 
 # misc

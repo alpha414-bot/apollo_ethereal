@@ -1,4 +1,4 @@
-name: Upload to Ethereal; https://ethereal.com.ng, https://etherealregistration.com.ng, https://etherealtech.live
+name: Upload to Ethereal; https://ethereal.com.ng, https://etherealregistration.com, https://etherealregistration.com.ng, https://etherealtech.live
 
 on:
   push:
@@ -21,18 +21,33 @@ jobs:
           node-version: "20"
 
       - name: 📦 Install Dependencies
-        run: npm install --force
+        run: npm install --legacy-peer-deps
 
       - name: 🔨 Build Static Site
         run: |
-          npm run build
+          npm run build:all
+
+      - name: 🕒 Write version.txt with upload time
+        run: |
+          echo "Last upload: $(date -u)" > public_html/version.txt
+          echo "Version: $(git rev-parse HEAD)" >> public_html/version.txt
 
       - name: 🚀 Deploy to Server via SSH
         uses: appleboy/scp-action@v0.1.4
         with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
+          host: ${{ vars.SERVER_HOST }}
+          username: ${{ vars.SERVER_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: ${{ secrets.SERVER_PORT || 1624 }}
+          port: ${{ vars.SERVER_PORT || 22}}
+          rm: true
           source: "public_html/*"
-          target: "/home/${{ secrets.SERVER_USER }}/${{ secrets.DOMAIN_NAME }}/" # Adjust this path
+          target: "/home/${{ vars.SERVER_USER }}/${{ vars.DOMAIN_NAME }}/" # Adjust this path
+
+      - name: 📝 Echo Environment Variables
+        run: |
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Environment: ${{ runner.environment }}"
+          echo "Server Host: ${{ vars.SERVER_HOST }}"
+          echo "Server User: ${{ vars.SERVER_USER }}"
+          echo "Domain Name: ${{ vars.DOMAIN_NAME }}"
+          echo "SSH Port: ${{ vars.SERVER_PORT }}"

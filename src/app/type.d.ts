@@ -1,3 +1,5 @@
+type GatewayType = "flutterwave" | "paystack" | "monnify";
+
 interface TestimonyData {
   name?: string;
   description?: string;
@@ -18,12 +20,20 @@ interface BlogInterface {
   slug: string;
   _docRef?: any;
 }
-interface fetchInfoInterface {
+interface AgentInfoInterface {
+  // [x: string]: string;
   phone: string;
   whatsapp_link: string;
   whatsapp_channel_link: string;
   telegram_link: string;
   tiktok_link: string;
+  email: string;
+  gatewayEnabled: boolean;
+  gateway: GatewayType;
+  publicKey: string;
+  main_account?: string;
+  fee_account?: string;
+  applicableFee?: number;
 }
 interface MediaMetaDataInterface {
   directory?: string;

@@ -73,13 +73,12 @@ const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
                   type={inputType}
                   // className={classNames("", "!py-2")}
                   className={classNames(
-                    "focus:ring-main-500 mb-0.5 block w-full rounded-lg !border-none border-transparent px-4 pr-10 text-base text-white outline-none placeholder:text-gray-400 focus:!border-none focus:ring-1",
+                    "focus:ring-main-500 mb-0.5 block w-full rounded-lg !border-none border-transparent px-4 pr-10 text-base text-white outline-none placeholder:text-gray-400 focus:!border-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400",
                     {
                       "pt-4 pb-1": !!InputValue && label,
                       "py-2": !InputValue || !label,
                       "focus:pt-3 focus:pb-1": !!label,
                       "focus:py-2": !label,
-                      "bg-main-900 cursor-not-allowed": !!disabled,
                       "bg-main-900": !disabled,
                     },
                     // className,
@@ -124,24 +123,24 @@ const Input = forwardRef<HTMLInputElement, TextInputProps>(function TextInput(
                         />
                       </svg>
                     )) || (
-                      <svg
-                        className="h-7 w-7 dark:text-white"
-                        aria-hidden="true"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M3.933 13.909A4.357 4.357 0 0 1 3 12c0-1 4-6 9-6m7.6 3.8A5.068 5.068 0 0 1 21 12c0 1-3 6-9 6-.314 0-.62-.014-.918-.04M5 19 19 5m-4 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
-                        />
-                      </svg>
-                    )}
+                        <svg
+                          className="h-7 w-7 dark:text-white"
+                          aria-hidden="true"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="2"
+                            d="M3.933 13.909A4.357 4.357 0 0 1 3 12c0-1 4-6 9-6m7.6 3.8A5.068 5.068 0 0 1 21 12c0 1-3 6-9 6-.314 0-.62-.014-.918-.04M5 19 19 5m-4 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                          />
+                        </svg>
+                      )}
                   </button>
                 )}
               </div>

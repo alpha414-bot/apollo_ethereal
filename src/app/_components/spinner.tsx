@@ -6,6 +6,7 @@ interface SpinnerProps {
   text?: string;
   textClassName?: string;
   noLogo?: boolean;
+  fullscreen?: boolean;
 }
 
 const Spinner: React.FC<SpinnerProps> = ({
@@ -13,16 +14,17 @@ const Spinner: React.FC<SpinnerProps> = ({
   text,
   textClassName,
   noLogo = false,
+  fullscreen = false,
 }) => {
   return (
     <div
       role="status"
-      className="flex h-full w-full flex-col items-center justify-center gap-3"
+      className={classNames("flex flex-col items-center gap-3 justify-center py-2", { "h-full w-full": !fullscreen, "min-h-screen": fullscreen })}
     >
       <div className="relative">
         <svg
           aria-hidden="true"
-          className={`fill-main-500 inline animate-spin text-gray-300 ${className}`}
+          className={`fill-main-500 inline animate-spin text-gray-100 ${className}`}
           viewBox="0 0 100 101"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -41,7 +43,7 @@ const Spinner: React.FC<SpinnerProps> = ({
           <div className="absolute inset-0 flex items-center justify-center">
             <Image
               src="/img/logo/logo_h_t.png"
-              alt="nuviastream main logo"
+              alt="etheral main logo"
               className="w-8"
               width={60}
               height={60}
@@ -51,7 +53,7 @@ const Spinner: React.FC<SpinnerProps> = ({
       </div>
       <span
         className={classNames(
-          "font-medium tracking-wide text-white underline decoration-dotted underline-offset-2",
+          "font-semibold tracking-wide text-main-600",
           textClassName,
         )}
       >

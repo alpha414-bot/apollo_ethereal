@@ -55,9 +55,9 @@ export const fetchBlogInfo = (
     }
   });
 
-export const fetchInfo = (listener: any): Promise<fetchInfoInterface> =>
+export const fetchInfo = (listener: any): Promise<AgentInfoInterface> =>
   new Promise((resolve) => {
-    const nulll: fetchInfoInterface = {
+    const nulll: AgentInfoInterface = {
       whatsapp_link: "",
       phone: "",
       telegram_link: "",
@@ -68,7 +68,7 @@ export const fetchInfo = (listener: any): Promise<fetchInfoInterface> =>
     const webCollection = doc(OverviewCollection, app.key);
     onSnapshot(webCollection, (snap) => {
       if (snap.exists()) {
-        resolve(listener(snap.data() as fetchInfoInterface));
+        resolve(listener(snap.data() as AgentInfoInterface));
       } else {
         resolve(nulll);
       }

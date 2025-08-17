@@ -124,7 +124,7 @@ export const useAgentInfo = () => {
   };
   return useQuery({
     queryKey, // include key for cache separation
-    queryFn: (): Promise<fetchInfoInterface> => fetchInfo(snapshotListener),
+    queryFn: (): Promise<AgentInfoInterface> => fetchInfo(snapshotListener),
     staleTime: Infinity,
     refetchOnWindowFocus: true, // don't refetch when window is focused
     refetchOnMount: true, // don't refetch when component mounts if data is fresh

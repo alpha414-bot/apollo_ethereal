@@ -17,7 +17,7 @@ import {
   where,
 } from "firebase/firestore";
 import _ from "lodash";
-import { createSlug } from "./utils";
+import { createSlug, key } from "./utils";
 
 export const fetchBlogInfo = (
   listener: any,
@@ -27,7 +27,7 @@ export const fetchBlogInfo = (
     try {
       const BlogCollection = collection(firestore, "blogs");
       const keyBlogCollection = collection(
-        doc(BlogCollection, app.key),
+        doc(BlogCollection, key),
         "blogs",
       );
       const blogQuery = query(keyBlogCollection, where("slug", "==", slug));
@@ -55,22 +55,28 @@ export const fetchBlogInfo = (
     }
   });
 
-export const fetchInfo = (listener: any): Promise<AgentInfoInterface> =>
+export const fetchAgentInfo = (listener: any): Promise<AgentInfoInterface> =>
   new Promise((resolve) => {
-    const nulll: AgentInfoInterface = {
-      whatsapp_link: "",
-      phone: "",
-      telegram_link: "",
-      tiktok_link: "",
-      whatsapp_channel_link: "",
-    };
     const OverviewCollection = collection(firestore, "agent_contacts");
-    const webCollection = doc(OverviewCollection, app.key);
+    const webCollection = doc(OverviewCollection, key);
     onSnapshot(webCollection, (snap) => {
       if (snap.exists()) {
         resolve(listener(snap.data() as AgentInfoInterface));
       } else {
-        resolve(nulll);
+        const defaultAgentInfo: AgentInfoInterface = {
+          whatsapp_link: "",
+          phone: "",
+          telegram_link: "",
+          tiktok_link: "",
+          whatsapp_channel_link: "",
+          email: "",
+          gateway: "paystack",
+          gatewayEnabled: false,
+          publicKey: "",
+          main_account: "",
+          fee_account: ""
+        };
+        resolve(listener(defaultAgentInfo));
       }
     });
   });
@@ -84,7 +90,7 @@ export const fetchBlogData = <T>(
     try {
       const BlogCollection = collection(firestore, "blogs");
       const keyBlogCollection = collection(
-        doc(BlogCollection, app.key),
+        doc(BlogCollection, key),
         "blogs",
       );
       let blogQuery = query(keyBlogCollection, orderBy("updatedAt", "desc"));
@@ -135,7 +141,7 @@ export const fetchBlogData = <T>(
 
 export const addUpdateBlogData = async (data: any, id?: string) => {
   const BlogCollection = collection(firestore, "blogs");
-  const keyBlogCollection = collection(doc(BlogCollection, app.key), "blogs");
+  const keyBlogCollection = collection(doc(BlogCollection, key), "blogs");
   const slug = createSlug(data.title);
   if (!!id) {
     // id is attached, so we are updating blog post
@@ -154,7 +160,6 @@ export const addUpdateBlogData = async (data: any, id?: string) => {
       .catch((error) => {
         window.alert(`Error adding blog: ${error}`);
       });
-    return;
   }
 
   return addDoc(keyBlogCollection, {
@@ -173,7 +178,7 @@ export const addUpdateBlogData = async (data: any, id?: string) => {
 
 export const updateContact = (data?: any) => {
   const OverviewCollection = collection(firestore, "agent_contacts");
-  setDoc(doc(OverviewCollection, app.key), {
+  setDoc(doc(OverviewCollection, key), {
     ..._.omitBy(data, _.isUndefined),
     ...{
       updatedAt: Timestamp.now(),
@@ -190,7 +195,7 @@ export const updateContact = (data?: any) => {
 export const deleteBlogData = (id: string) => {
   // delete blog data and remember to delete media along
   const BlogCollection = collection(firestore, "blogs");
-  const keyBlogCollection = collection(doc(BlogCollection, app.key), "blogs");
+  const keyBlogCollection = collection(doc(BlogCollection, key), "blogs");
   const docRef = doc(keyBlogCollection, id);
   deleteDoc(docRef)
     .then(() => {
@@ -217,7 +222,7 @@ export const uploadFiles = (files: File[]) =>
         const slug = createSlug(snapshot?.name);
         const mediaCollection = collection(firestore, "media");
         const keyBlogCollection = collection(
-          doc(mediaCollection, app.key),
+          doc(mediaCollection, key),
           "media",
         );
         const docRef = doc(keyBlogCollection, slug);

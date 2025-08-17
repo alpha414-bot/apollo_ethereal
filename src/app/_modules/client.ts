@@ -1,5 +1,4 @@
 "use client";
-import app from "@/../package.json";
 import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import {
   QueryClient,
@@ -9,7 +8,8 @@ import {
 } from "@tanstack/react-query";
 import { persistQueryClient } from "@tanstack/react-query-persist-client";
 import _ from "lodash";
-import { fetchBlogData, fetchBlogInfo, fetchInfo } from "./query";
+import { fetchAgentInfo, fetchBlogData, fetchBlogInfo } from "./query";
+import { key } from "./utils";
 
 export const Client = new QueryClient({
   defaultOptions: {
@@ -41,7 +41,7 @@ persistQueryClient({
 export const featureBlogInt = 6;
 
 export const useInfiniteBlog = () => {
-  const queryKey = ["infinite_blogs", app.key, `offset:${featureBlogInt}`];
+  const queryKey = ["infinite_blogs", key, `offset:${featureBlogInt}`];
   return useInfiniteQuery({
     queryKey: queryKey,
     queryFn: async ({ pageParam }): Promise<BlogInterface[]> => {
@@ -62,7 +62,7 @@ export const useInfiniteBlog = () => {
 };
 
 export const useBlogs = (limit?: number | null) => {
-  const queryKey = ["blogs", app.key, `limit:${limit}`]; // include key for cache separation
+  const queryKey = ["blogs", key, `limit:${limit}`]; // include key for cache separation
   const queryClient = useQueryClient();
 
   const snapshotListener = (data: any) => {
@@ -89,7 +89,7 @@ export const useBlogs = (limit?: number | null) => {
 };
 
 export const useBlogInfo = (slug: string) => {
-  const queryKey = ["blog", app.key, `slug:${slug}`]; // include key for cache separation
+  const queryKey = ["blog", key, `slug:${slug}`]; // include key for cache separation
   const queryClient = useQueryClient();
 
   const snapshotListener = (data: any) => {
@@ -115,7 +115,7 @@ export const useBlogInfo = (slug: string) => {
 };
 
 export const useAgentInfo = () => {
-  const queryKey = ["agent_info", app.key]; // include key for cache separation
+  const queryKey = ["agent_info", key]; // include key for cache separation
   const queryClient = useQueryClient();
 
   const snapshotListener = (data: any) => {
@@ -124,17 +124,6 @@ export const useAgentInfo = () => {
   };
   return useQuery({
     queryKey, // include key for cache separation
-    queryFn: (): Promise<AgentInfoInterface> => fetchInfo(snapshotListener),
-    staleTime: Infinity,
-    refetchOnWindowFocus: true, // don't refetch when window is focused
-    refetchOnMount: true, // don't refetch when component mounts if data is fresh
-    refetchInterval: false, // no polling unless needed
-    retry(failureCount) {
-      // Keep trying until attempts is up to 2
-      if (failureCount >= 2) {
-        return false;
-      }
-      return true;
-    },
+    queryFn: (): Promise<AgentInfoInterface> => fetchAgentInfo(snapshotListener),
   });
 };

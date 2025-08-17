@@ -1,42 +1,32 @@
 "use client";
 
-import app from "@/../package.json";
 import classNames from "classnames";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
+import GatewayConsumer from "../_components/gateway";
 import Input from "../_components/input";
+import Spinner from "../_components/spinner";
 import { useAgentInfo } from "../_modules/client";
-
-interface PaystackReference {
-  reference: string;
-  // ... add other fields if needed
-}
-
-const PaystackConsumer = dynamic(
-  () => import("react-paystack").then((mod) => mod.PaystackConsumer),
-  { ssr: false }
-);
+import { baseUrl, urlPath } from "../_modules/utils";
 
 export default function ClientRegisterPage() {
   const [formState, setFormState] = useState<number>(0);
   const [packageType, setPackageType] = useState<number | null>(null);
   const { control, watch } = useForm();
-  const { data } = useAgentInfo();
+  const { data: agentInfo, isFetching: isFetchingAgentInfo } = useAgentInfo();
   const handleSuccess = useCallback(
-    (ref: PaystackReference) => {
+    (reference: string) => {
       const email = watch("email");
       const text = `Hello Manager, I have successfully made payment for *Ethereal ${packageType == 0 ? "Standard (NGN9,000)" : "Extra (NGN14,000)"
-        } plan*. Here is my reference invoice number: ${ref?.reference
-        } and my email is ${email}.`;
+        } plan*. Here is my reference invoice number: ${reference} and my email is ${email}.`;
 
       if (typeof window !== "undefined") {
-        window.open(`https://wa.me/${data?.phone}?text=${text}`, "_parent");
+        window.open(`https://wa.me/${agentInfo?.phone}?text=${text}`, "_parent");
       }
     },
-    [watch, data?.phone, packageType]
+    [watch, agentInfo?.phone, packageType]
   );
 
   // you can call this function anything
@@ -45,13 +35,17 @@ export default function ClientRegisterPage() {
     console.log("closed");
   };
 
+
+  if (isFetchingAgentInfo || !agentInfo)
+    return <Spinner noLogo text="Loading..." fullscreen />;
+
   return (
     <div className="main">
       <form
         onSubmit={(e) => {
           // record conversion tracking for ads in here
           e.preventDefault();
-          gtag_report_conversion(data?.whatsapp_link);
+          gtag_report_conversion(agentInfo.whatsapp_link);
         }}
         className="mx-auto flex w-full flex-col items-stretch justify-center md:w-2/4"
       >
@@ -151,53 +145,25 @@ export default function ClientRegisterPage() {
                     price: 14000,
                   },
                 ].map((item, i) => {
-                  const mainSubaccount = 'ACCT_p1ton9autzu4eve' // agent subaccount
-                  const fee = 100 * 100
-                  const amountWithoutFee = item.price * 100;
-                  const amount = amountWithoutFee + fee;
+                  const amount = item.price + Number(agentInfo?.applicableFee || 0)
                   return (
-                    <PaystackConsumer
+                    <GatewayConsumer
                       key={i}
-                      email={watch("email") || "user@gmail.com"}
-                      amount={amount}
-                      publicKey="pk_live_1b68d529a32ca1f1a806d89c74c1e29dc24e1654"
-                      split={{
-                        "type": "flat",
-                        "bearer_type": "subaccount",
-                        "bearer_subaccount": mainSubaccount,
-                        "subaccounts": [
-                          // Main Owner Account
-                          {
-                            "subaccount": mainSubaccount,
-                            "share": amountWithoutFee
-                          },
-                          // Transaction Fee Account
-                          {
-                            "subaccount": "ACCT_vzl8oayprs419gk",
-                            "share": fee,
-                          }
-                        ]
+                      gateway={agentInfo.gateway}
+                      publicKey={agentInfo.publicKey}
+                      config={{
+                        customer: {
+                          email: watch("email") || "user@gmail.com",
+                          name: `${watch("first_name")} ${watch("last_name")}`,
+                        },
+                        reference: `ethereal_${Date.now()}-${Math.floor(Math.random() * 100000)}`,
+                        app: {
+                          logo: urlPath("/img/logo/logo_h_t.png"),
+                          domain: baseUrl.toString(),
+                        },
                       }}
-                      metadata={{
-                        custom_fields: [
-                          {
-                            display_name: "First Name",
-                            variable_name: "first_name",
-                            value: watch("first_name"),
-                          },
-                          {
-                            display_name: "Last Name",
-                            variable_name: "last_name",
-                            value: watch("last_name"),
-                          },
-                          {
-                            display_name: "App",
-                            variable_name: "app",
-                            value: "etherealregistration.com.ng",
-                          },
-                        ],
-                      }}
-                      onSuccess={handleSuccess as any}
+                      onSuccess={handleSuccess}
+                      onClose={onClose}
                     >
                       {({ initializePayment }: any) => (
                         <button
@@ -205,7 +171,7 @@ export default function ClientRegisterPage() {
                           onClick={() => {
                             const email = watch("email");
                             setPackageType(i);
-                            if (app.isPaystackEnabled) {
+                            if (agentInfo.gatewayEnabled) {
                               // Paystack integration is enabled, run validation
                               if (!email) {
                                 if (typeof window !== "undefined") {
@@ -220,10 +186,10 @@ export default function ClientRegisterPage() {
                                 }
                                 return;
                               }
-                              return initializePayment(handleSuccess, onClose);
+                              return initializePayment({ amount });
                             } else {
                               // No integration, just open agent whatsApp link
-                              return window.open(data?.whatsapp_link, "_blank");
+                              return window.open(agentInfo.whatsapp_link, "_blank");
                             }
                           }}
                         >
@@ -264,7 +230,7 @@ export default function ClientRegisterPage() {
                           </div>
                         </button>
                       )}
-                    </PaystackConsumer>
+                    </GatewayConsumer>
                   )
                 })}
               </div>
@@ -274,7 +240,7 @@ export default function ClientRegisterPage() {
                 If You Need more Explanation on Ethereal, or You have Any Issue
                 with Making Payment, Click{" "}
                 <Link
-                  href={data?.whatsapp_link || "#"}
+                  href={agentInfo.whatsapp_link || "#"}
                   className="text-center underline decoration-dotted underline-offset-2"
                 >
                   Here To Contact Our Support Team

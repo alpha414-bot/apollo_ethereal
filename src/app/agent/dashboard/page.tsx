@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import ClientAgentPage from "./_client_page";
+import ClientAgentDashboardPage from "./_client_page";
 
 export const metadata: Metadata = {
   title: "Agent Dashboard - Private",
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <ClientAgentPage />;
+  return <ClientAgentDashboardPage />;
 }

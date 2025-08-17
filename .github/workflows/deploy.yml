@@ -2,14 +2,14 @@ name: Upload to Ethereal; https://ethereal.com.ng, https://etherealregistration.
 
 on:
   push:
-    branches: [emerald_ethereal, apollo_ethereal, apollo_discount_ethereal]
+    branches: [emerald_ethereal, apollo_ethereal, apollo_discount_ethereal, emerald_discount_ethereal]
   pull_request:
-    branches: [emerald_ethereal, apollo_ethereal, apollo_discount_ethereal]
+    branches: [emerald_ethereal, apollo_ethereal, apollo_discount_ethereal, emerald_discount_ethereal]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: ${{ (github.ref_name == 'emerald_ethereal' && 'EMERALD_ETHEREAL') || (github.ref_name == 'apollo_ethereal' && 'APOLLO_ETHEREAL') || (github.ref_name == 'apollo_discount_ethereal' && 'APOLLO_DISCOUNT_ETHEREAL') || 'UNKNOWN' }}
+    environment: ${{ (github.ref_name == 'emerald_ethereal' && 'EMERALD_ETHEREAL') || (github.ref_name == 'apollo_ethereal' && 'APOLLO_ETHEREAL') || (github.ref_name == 'apollo_discount_ethereal' && 'APOLLO_DISCOUNT_ETHEREAL') || (github.ref_name == 'emerald_discount_ethereal' && 'EMERALD_DISCOUNT_ETHEREAL') || 'UNKNOWN' }}
 
     steps:
       - name: ⬇️ Checkout Repository

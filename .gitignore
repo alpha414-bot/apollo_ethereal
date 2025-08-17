@@ -19,6 +19,7 @@
 
 # production
 /public_html/
+/build/
 
 
 # misc

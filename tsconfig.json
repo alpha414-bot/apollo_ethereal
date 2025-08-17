@@ -32,9 +32,10 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
+    "build/types/**/*.ts",
     "next-env.d.ts",
     "src/app/blog/[slug]/_client_page.tsx",
-    "build/types/**/*.ts"
+    "public_html/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

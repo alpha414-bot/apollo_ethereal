@@ -1,3 +1,0 @@
-(globalThis.TURBOPACK=globalThis.TURBOPACK||[]).push(["object"==typeof document?document.currentScript:void 0,{8392:a=>{var{g:l,__dirname:e}=a;a.v({className:"oxanium_dead7e35-module__NohkrG__className"})},78140:a=>{"use strict";var{g:l,__dirname:e}=a;{a.s({default:()=>e});var t=a.i(8392);let l={className:t.default.className,style:{fontFamily:"'Oxanium', 'Oxanium Fallback'",fontStyle:"normal"}};null!=t.default.variable&&(l.variable=t.default.variable);let e=l}}}]);
-
-//# sourceMappingURL=1c68911b083b9452.js.map

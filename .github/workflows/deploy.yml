@@ -49,5 +49,5 @@ jobs:
           echo "Environment: ${{ runner.environment }}"
           echo "Server Host: ${{ vars.SERVER_HOST }}"
           echo "Server User: ${{ vars.SERVER_USER }}"
-          echo "Domain Name: ${{ vars.DOMAIN_NAME }}"
           echo "SSH Port: ${{ vars.SERVER_PORT }}"
+          echo "Domain Name: https://${{ vars.DOMAIN_NAME }}"
